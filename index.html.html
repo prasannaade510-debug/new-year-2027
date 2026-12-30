@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Suhani</title>
+
+  <!-- Google Fonts: Pacifico, Archivo Black, Courier Prime, Caveat, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #58161B;
+      --maroon-deep: #4A1217;
+      --maroon-dark: #2B090C;
+      --maroon-mid: #742128;
+      --cream: #FCE1CC;
+      --cream-soft: #FDF0E6;
+      --gold: #E6C27A;
+      --gold-dark: #B5893D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 34%, #58161B 0%, #4A1217 48%, #2B090C 100%);
+      color: var(--maroon);
+      font-family: 'Courier Prime', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ======================================================================
+       FULL-SCREEN BOKEH + TAP-TO-LAUNCH FIREWORKS CANVAS
+    ====================================================================== */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    /* Minimal Top-Right Fireworks Toggle / Launch Button */
+    .fw-fab {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(252, 225, 204, 0.38);
+      background: rgba(43, 9, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .fw-fab:hover { transform: scale(1.08); background: rgba(88, 22, 27, 0.9); }
+    .fw-fab:active { transform: scale(0.92); }
+    .fw-fab.auto-on {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(230, 194, 122, 0.55);
+    }
+
+    /* Top-Left Floating Creator Studio Pill */
+    .creator-fab {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 40;
+      border: 1.5px solid rgba(252, 225, 204, 0.45);
+      background: rgba(43, 9, 12, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .creator-fab:hover { transform: translateY(-2px); background: var(--maroon); }
+    .creator-fab:active { transform: scale(0.95); }
+    .creator-fab.hidden { display: none !important; }
+
+    /* ======================================================================
+       MAIN STAGE & PRINTER SLOT
+    ====================================================================== */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 12px 72px;
+      pointer-events: none;
+    }
+
+    .printer-shell {
+      width: min(94vw, 410px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    /* Dark metallic maroon printer slot */
+    .printer-slot {
+      width: 96%;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #52171C 0%, #340B0E 52%, #481217 100%);
+      border-top: 1px solid rgba(252, 225, 204, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 18px rgba(15, 3, 4, 0.6);
+      position: relative;
+      z-index: 25;
+      transition: opacity 0.3s ease, height 0.3s ease;
+    }
+    .printer-slot::after {
+      content: '';
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 50%;
+      height: 7px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: #180406;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+    .printer-slot.hidden-slot {
+      opacity: 0;
+      height: 0;
+      border: none;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ticket-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 0 4px 14px;
+      margin-top: -10px;
+      transition: margin-top 0.3s ease;
+    }
+    .ticket-viewport.no-slot {
+      margin-top: 0;
+      overflow: visible;
+      padding: 4px;
+    }
+
+    /* ======================================================================
+       JAGGED PAPER TICKET (INLINE SVG POLYGON — ZERO CSS MASK BUGS)
+    ====================================================================== */
+    .ticket-card {
+      position: relative;
+      width: 100%;
+      min-height: 550px;
+      padding: 34px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      filter: drop-shadow(0 18px 30px rgba(18, 3, 5, 0.6));
+      will-change: transform;
+    }
+
+    .ticket-card.printing {
+      animation: receiptSlide 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes receiptSlide {
+      0% { transform: translateY(-82%); }
+      100% { transform: translateY(0); }
+    }
+
+    .ticket-paper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .ticket-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======================================================================
+       SCREEN TRANSITIONS & SHARED TYPOGRAPHY
+    ====================================================================== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .screen.active { display: flex; }
+    .screen.visible { opacity: 1; transform: translateY(0); }
+
+    .screen-heading {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.15rem;
+      font-weight: 400;
+      color: var(--maroon);
+      text-align: center;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .screen-subtitle {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      color: var(--maroon-mid);
+      text-align: center;
+      margin: 6px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .screen-subtitle::before,
+    .screen-subtitle::after {
+      content: '';
+      height: 1px;
+      width: 20px;
+      background: rgba(88, 22, 27, 0.4);
+      flex-shrink: 0;
+    }
+
+    /* Primary Tactile Maroon Pill Button */
+    .btn-maroon-pill {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #6B1D23, #4A1217);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #2B090C, 0 8px 16px rgba(43, 9, 12, 0.32);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-maroon-pill:hover { transform: translateY(-1px); }
+    .btn-maroon-pill:active { transform: translateY(3px); box-shadow: 0 2px 0 #2B090C; }
+
+    .btn-outline-pill {
+      border: 1.5px solid var(--maroon);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline-pill:hover { background: var(--maroon); color: var(--cream); }
+
+    .outer-back-wrap {
+      margin-top: 14px;
+      display: none;
+      justify-content: center;
+    }
+    .outer-back-wrap.show { display: flex; }
+
+    .star-btn-cream {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(252, 225, 204, 0.45);
+      background: var(--cream);
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(18, 3, 5, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .star-btn-cream:hover { transform: scale(1.05); }
+    .star-btn-cream:active { transform: scale(0.94); }
+
+    /* ======================================================================
+       SCREEN 1: COVER + LIVE IST COUNTDOWN
+    ====================================================================== */
+    .cover-center {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cover-svg {
+      width: 100%;
+      max-width: 268px;
+      height: auto;
+      display: block;
+    }
+    .cover-year-badge {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
+      color: var(--maroon);
+      margin: -4px 0 4px;
+    }
+    .cover-dedication {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--maroon-mid);
+      margin-bottom: 12px;
+    }
+
+    /* Compact IST Countdown Box */
+    .countdown-box {
+      width: 100%;
+      background: rgba(88, 22, 27, 0.08);
+      border: 1.5px dashed rgba(88, 22, 27, 0.35);
+      border-radius: 12px;
+      padding: 10px 10px 9px;
+      margin-bottom: 14px;
+    }
+    .cd-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon-mid);
+      margin-bottom: 6px;
+    }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .cd-cell {
+      background: var(--maroon);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 6px 2px;
+    }
+    .cd-num {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .cd-unit {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.52rem;
+      opacity: 0.82;
+      text-transform: uppercase;
+    }
+    .cd-midnight-msg {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.15rem;
+      color: var(--maroon);
+      padding: 4px 0;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+    }
+
+    /* ======================================================================
+       SCREEN 2: INTRO LETTER
+    ====================================================================== */
+    .intro-letter-body {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--maroon);
+      white-space: pre-line;
+      margin: 14px 2px 16px;
+      min-height: 240px;
+      cursor: pointer;
+    }
+    .type-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--maroon);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: caretBlink 0.75s steps(1) infinite;
+    }
+    @keyframes caretBlink { 50% { opacity: 0; } }
+
+    /* ======================================================================
+       SCREEN 3: GIFTS 2027 HUB
+    ====================================================================== */
+    .hub-header {
+      text-align: center;
+      margin: 4px 0 18px;
+    }
+    .hub-gifts {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 2.9rem;
+      letter-spacing: 0.04em;
+      color: var(--maroon);
+      line-height: 0.95;
+      margin: 0;
+    }
+    .hub-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--maroon-mid);
+      margin: 2px 0 0;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 100%;
+      max-width: 290px;
+      margin: auto;
+    }
+
+    .gift-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #6B1D23 0%, #58161B 60%, #441014 100%);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 4px 6px 0 #2B090C, 0 10px 18px rgba(43, 9, 12, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      padding: 8px;
+    }
+    .gift-tile:hover { transform: translate(-1px, -2px); box-shadow: 5px 8px 0 #2B090C; }
+    .gift-tile:active { transform: translate(3px, 4px); box-shadow: 1px 2px 0 #2B090C; }
+
+    .tile-digit {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 3.1rem;
+      line-height: 1;
+    }
+    .tile-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .tile-star-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .gift-tile.visited .tile-star-badge { opacity: 1; transform: scale(1); }
+
+    /* ======================================================================
+       SCREEN 4: WRAPPED 2026
+    ====================================================================== */
+    .wrapped-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      border: 2px solid var(--maroon);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--cream-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-box-head {
+      background: var(--maroon);
+      color: var(--cream);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.48rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 6px 4px;
+      line-height: 1.25;
+    }
+    .stat-box-body {
+      padding: 10px 7px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.3;
+    }
+
+    .soundtrack-frame {
+      border: 2px solid var(--maroon);
+      border-radius: 14px;
+      background: var(--maroon);
+      padding: 8px 8px 10px;
+    }
+    .soundtrack-head {
+      color: var(--cream);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .album-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .mini-polaroid {
+      background: #FFFFFF;
+      border-radius: 5px;
+      padding: 4px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .album-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .album-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--maroon);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .album-artist {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.48rem;
+      color: var(--maroon-mid);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ======================================================================
+       SCREEN 5: HIGHLIGHTS (3D FLIPPABLE POLAROIDS)
+    ====================================================================== */
+    .carousel-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: auto 0;
+    }
+    .nav-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--maroon);
+      color: var(--cream);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(43, 9, 12, 0.3);
+    }
+    .nav-arrow:active { transform: scale(0.9); }
+
+    .polaroid-scene {
+      flex: 1;
+      max-width: 248px;
+      height: 306px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .polaroid-scene.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 10px 22px rgba(43, 9, 12, 0.32);
+      display: flex;
+      flex-direction: column;
+    }
+    .polaroid-front {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+    .polaroid-back {
+      background: #FFF9F2;
+      border: 2px solid var(--maroon);
+      color: var(--maroon);
+      transform: rotateY(180deg);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px 16px;
+    }
+    .photo-window {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--maroon-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-window img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      font-size: 0.66rem;
+      line-height: 1.38;
+      text-align: center;
+      margin: 9px 2px 0;
+      color: var(--cream);
+    }
+    .flip-hint {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      color: var(--maroon-mid);
+      text-align: center;
+      margin-top: 8px;
+      opacity: 0.85;
+    }
+    .polaroid-date-stamp {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--maroon);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .polaroid-back-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      line-height: 1.32;
+      color: var(--maroon);
+    }
+
+    .dots-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .p-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(88, 22, 27, 0.28);
+      padding: 0;
+      cursor: pointer;
+    }
+    .p-dot.active { background: var(--maroon); transform: scale(1.22); }
+
+    /* ======================================================================
+       SCREEN 6: 2027 SURPRISES (WHEEL, SCRATCH COUPON, WISH JAR)
+    ====================================================================== */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(88, 22, 27, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 7px 4px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .seg-btn.active {
+      background: var(--maroon);
+      color: var(--cream);
+      box-shadow: 0 3px 8px rgba(43, 9, 12, 0.25);
+    }
+
+    .tab-pane { display: none; flex-direction: column; align-items: center; flex: 1; }
+    .tab-pane.active { display: flex; }
+
+    /* Spin the Wheel */
+    .wheel-stage {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      margin: 4px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 20px solid var(--maroon-dark);
+      z-index: 6;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    }
+    #wheel-canvas {
+      width: 230px;
+      height: 230px;
+      border-radius: 999px;
+      box-shadow: 0 0 0 5px var(--maroon), 0 8px 18px rgba(43, 9, 12, 0.35);
+    }
+    .wheel-center-btn {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 3px solid var(--cream);
+      background: var(--maroon);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .wheel-center-btn:active { transform: scale(0.92); }
+
+    .unlocked-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 8px;
+      width: 100%;
+    }
+    .prize-chip {
+      border: 1px solid var(--maroon);
+      background: var(--cream-soft);
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .prize-chip:hover { background: var(--maroon); color: var(--cream); }
+
+    /* Prize Result Modal inside Ticket */
+    .prize-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(24, 4, 6, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .prize-overlay.open { display: flex; }
+    .prize-card {
+      width: min(92vw, 370px);
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 3px solid var(--maroon);
+      border-radius: 18px;
+      padding: 20px 18px;
+      color: var(--maroon);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    }
+    .prize-card h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+    }
+    .prize-body {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      white-space: pre-line;
+      text-align: left;
+      background: var(--cream-soft);
+      border: 1.5px dashed rgba(88, 22, 27, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+    .prize-photo {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    /* Scratch-Off Date Coupon */
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      height: 184px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px dashed var(--maroon);
+      background: var(--cream-soft);
+      margin: 6px 0 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scratch-under {
+      position: absolute;
+      inset: 0;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 40%, #FFF9F2, #F9DEC8);
+    }
+    .scratch-tag {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--maroon);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .scratch-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.35rem;
+      color: var(--maroon);
+      margin: 0 0 6px;
+    }
+    .scratch-desc {
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--maroon-mid);
+      margin: 0;
+    }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.45s ease;
+    }
+    #scratch-canvas.revealed { opacity: 0; pointer-events: none; }
+
+    /* Wish Jar & Promise Deck */
+    .wish-jar-box {
+      width: 100%;
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(88, 22, 27, 0.35);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .jar-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .jar-svg {
+      width: 44px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+    .wish-list {
+      max-height: 92px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .wish-item {
+      background: rgba(88, 22, 27, 0.08);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.68rem;
+      line-height: 1.35;
+    }
+    .wish-form {
+      display: flex;
+      gap: 6px;
+    }
+    .wish-input {
+      flex: 1;
+      border: 1.5px solid rgba(88, 22, 27, 0.4);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      background: #FFF;
+      color: var(--maroon);
+      outline: none;
+    }
+    .promise-deck-box {
+      width: 100%;
+      background: var(--maroon);
+      color: var(--cream);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .promise-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+
+    /* ======================================================================
+       SCREEN 7: FINAL LETTER & 3-TRACK VINYL PLAYER
+    ====================================================================== */
+    .vinyl-player-box {
+      position: relative;
+      background: var(--maroon);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(43, 9, 12, 0.3);
+    }
+    .frosted-album-card {
+      position: relative;
+      z-index: 3;
+      width: 78%;
+      background: rgba(252, 225, 204, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(252, 225, 204, 0.28);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cream);
+    }
+    .player-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #8F2D35, #3A0E12);
+      border: 1px solid rgba(252, 225, 204, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .player-meta { flex: 1; min-width: 0; }
+    .player-song {
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-artist {
+      font-size: 0.6rem;
+      opacity: 0.82;
+      margin-bottom: 5px;
+    }
+    .player-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .play-pill-btn {
+      border: none;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      cursor: pointer;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      opacity: 0.35;
+    }
+    .eq-bars.playing { opacity: 1; }
+    .eq-bar { width: 3px; height: 4px; background: var(--cream); border-radius: 2px; }
+    .eq-bars.playing .eq-bar:nth-child(1) { animation: eqB 0.65s ease-in-out infinite; }
+    .eq-bars.playing .eq-bar:nth-child(2) { animation: eqB 0.5s ease-in-out 0.15s infinite; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation: eqB 0.75s ease-in-out 0.3s infinite; }
+    @keyframes eqB { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+
+    .peeking-vinyl {
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      width: 94px;
+      height: 94px;
+      margin-top: -47px;
+      z-index: 2;
+      animation: vinylSpin 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .peeking-vinyl.playing { animation-play-state: running; }
+    @keyframes vinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .track-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .track-btn {
+      border: 1.5px solid var(--maroon);
+      border-radius: 8px;
+      background: var(--cream-soft);
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .track-btn-title {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .track-badge {
+      font-size: 0.48rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(88, 22, 27, 0.14);
+      color: var(--maroon);
+    }
+    .track-btn.active { background: var(--maroon); color: var(--cream); }
+    .track-btn.active .track-badge {
+      background: rgba(252, 225, 204, 0.22);
+      color: var(--cream);
+    }
+
+    .embed-player-wrap {
+      display: none;
+      width: 100%;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--maroon);
+      background: #1A080A;
+      box-shadow: 0 6px 14px rgba(43, 9, 12, 0.25);
+    }
+    .embed-player-wrap.show { display: block; }
+    .embed-player-wrap iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+
+    .smart-url-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(88, 22, 27, 0.12);
+      color: var(--maroon);
+      margin-left: 6px;
+    }
+    .track-btn.active { background: var(--maroon); color: var(--cream); }
+
+    .final-letter-text {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      line-height: 1.65;
+      color: var(--maroon);
+      white-space: pre-line;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* ======================================================================
+       CREATOR STUDIO MODAL DRAWER (QUICK MODE + FULL CUSTOM MODE + 3D QR TREE)
+    ====================================================================== */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 4, 6, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .studio-backdrop.open { display: flex; }
+
+    .studio-drawer {
+      width: min(100vw, 560px);
+      max-height: 90vh;
+      background: var(--cream);
+      color: var(--maroon);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 3px solid var(--maroon);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .studio-head {
+      background: var(--maroon);
+      color: var(--cream);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .studio-head h3 {
+      margin: 0;
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+      font-size: 1.35rem;
+    }
+    .studio-close {
+      border: none;
+      background: rgba(252, 225, 204, 0.18);
+      color: var(--cream);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .studio-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 16px 8px;
+      background: var(--cream-soft);
+      border-bottom: 1px solid rgba(88, 22, 27, 0.15);
+    }
+    .mode-pill {
+      border: 1.5px solid var(--maroon);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .mode-pill.active {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+
+    .studio-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ed-group {
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(88, 22, 27, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .ed-group-title {
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      color: var(--maroon);
+    }
+    .ed-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ed-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .ed-field label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--maroon-mid);
+    }
+    .ed-field input[type="text"],
+    .ed-field textarea {
+      width: 100%;
+      border: 1.5px solid rgba(88, 22, 27, 0.28);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      background: #FFF;
+      color: var(--maroon);
+    }
+    .ed-field textarea { min-height: 70px; resize: vertical; }
+    .ed-file-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+    }
+    .ed-file-row input[type="file"] { font-size: 0.68rem; max-width: 200px; }
+    .ed-badge-ok {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #1F6F3D;
+    }
+
+    details.ed-acc {
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(88, 22, 27, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.ed-acc summary {
+      padding: 11px 13px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(88, 22, 27, 0.06);
+    }
+    details.ed-acc[open] summary { border-bottom: 1px solid rgba(88, 22, 27, 0.15); }
+    .acc-inner { padding: 12px; }
+
+    /* Inline Status Banner for Share & 3D QR Tree */
+    .studio-banner {
+      display: none;
+      margin: 0 16px 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      background: #FFF8EE;
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon);
+    }
+    .studio-banner.show { display: block; }
+    .studio-banner a {
+      color: var(--maroon);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .studio-footer {
+      padding: 10px 14px 14px;
+      background: var(--cream-soft);
+      border-top: 1.5px solid rgba(88, 22, 27, 0.18);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .sf-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .sf-btn:active { transform: scale(0.96); }
+    .sf-primary { background: var(--maroon); color: var(--cream); }
+    .sf-gold { background: linear-gradient(135deg, #E6C27A, #C79645); color: #2B090C; }
+    .sf-outline { background: #FFF; color: var(--maroon); border: 1.5px solid var(--maroon); }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Bokeh + Tap-to-Launch Fireworks Canvas -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Top-Right Fireworks Button -->
+  <button id="fw-fab" class="fw-fab" title="Launch Fireworks (tap to burst)" aria-label="Launch Fireworks">🎆</button>
+
+  <!-- Bottom-Left Public Creator Studio Button -->
+  <button id="creator-fab" class="creator-fab">✦ Make Your Own</button>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <div class="printer-shell">
+      <div id="printer-slot" class="printer-slot"></div>
+
+      <div id="ticket-viewport" class="ticket-viewport">
+        <div id="ticket-card" class="ticket-card printing">
+          <!-- Inline SVG Jagged Torn Paper Card (All 4 Sides) -->
+          <svg class="ticket-paper" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+            <polygon id="ticket-polygon" fill="#FCE1CC" />
+          </svg>
+
+          <div class="ticket-content">
+
+            <!-- ============================================================
+                 SCREEN 1 — COVER + LIVE IST COUNTDOWN
+            ============================================================= -->
+            <section id="screen-1" class="screen active visible">
+              <div class="cover-center">
+                <svg class="cover-svg" viewBox="0 0 320 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M160 14 L164 26 L176 30 L164 34 L160 46 L156 34 L144 30 L156 26 Z" fill="#58161B"/>
+                  <line x1="126" y1="22" x2="136" y2="33" stroke="#58161B" stroke-width="2.8" stroke-linecap="round"/>
+                  <line x1="194" y1="22" x2="184" y2="33" stroke="#58161B" stroke-width="2.8" stroke-linecap="round"/>
+                  <line x1="28" y1="126" x2="48" y2="132" stroke="#58161B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="24" y1="145" x2="46" y2="145" stroke="#58161B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="292" y1="126" x2="272" y2="132" stroke="#58161B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="296" y1="145" x2="274" y2="145" stroke="#58161B" stroke-width="2.5" stroke-linecap="round"/>
+                  <text x="160" y="108" text-anchor="middle" fill="#58161B" font-family="'Pacifico', cursive" font-size="56">happy</text>
+                  <text x="160" y="160" text-anchor="middle" fill="#58161B" font-family="'Pacifico', cursive" font-size="44">new</text>
+                  <text x="160" y="216" text-anchor="middle" fill="#58161B" font-family="'Pacifico', cursive" font-size="60">year</text>
+                  <path d="M78 242 C112 226, 142 256, 160 245 C178 234, 208 260, 242 242" stroke="#58161B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                </svg>
+
+                <div id="cover-year" class="cover-year-badge">2027</div>
+                <div id="cover-dedication" class="cover-dedication">For Suhani • From Prash</div>
+
+                <div class="countdown-box">
+                  <div class="cd-label">Countdown to <span id="cd-target-year">2027</span> (IST)</div>
+                  <div id="cd-display"></div>
+                </div>
+
+                <div class="cover-actions">
+                  <button class="btn-maroon-pill" data-goto="screen-2">★ Open Gift</button>
+                  <button id="preview-midnight-btn" class="btn-outline-pill">Preview Midnight 🎆</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 2 — INTRO LETTER
+            ============================================================= -->
+            <section id="screen-2" class="screen">
+              <h2 class="screen-heading" style="font-size:1.85rem;">Happy New Year,<br/><span id="intro-recipient">Suhani</span>!</h2>
+              <div id="intro-letter-el" class="intro-letter-body" title="Tap to reveal full text"></div>
+              <div style="margin-top:auto; display:flex; justify-content:center;">
+                <button class="btn-maroon-pill" data-goto="screen-3">Continue →</button>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 3 — GIFTS 2027 HUB
+            ============================================================= -->
+            <section id="screen-3" class="screen">
+              <div class="hub-header">
+                <h2 class="hub-gifts">GIFTS</h2>
+                <p class="hub-sub">nothing new, still you</p>
+              </div>
+
+              <div class="gifts-grid">
+                <button class="gift-tile" data-tile="wrapped" data-goto="screen-4">
+                  <span class="tile-star-badge">★</span>
+                  <span class="tile-digit" id="hub-d0">2</span>
+                  <span class="tile-label">Wrapped</span>
+                </button>
+                <button class="gift-tile" data-tile="highlights" data-goto="screen-5">
+                  <span class="tile-star-badge">★</span>
+                  <span class="tile-digit" id="hub-d1">0</span>
+                  <span class="tile-label">Polaroids</span>
+                </button>
+                <button class="gift-tile" data-tile="surprises" data-goto="screen-6">
+                  <span class="tile-star-badge">★</span>
+                  <span class="tile-digit" id="hub-d2">2</span>
+                  <span class="tile-label">Surprises</span>
+                </button>
+                <button class="gift-tile" data-tile="finale" data-goto="screen-7">
+                  <span class="tile-star-badge">★</span>
+                  <span class="tile-digit" id="hub-d3">7</span>
+                  <span class="tile-label">Letter &amp; Vinyl</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 4 — WRAPPED 2026
+            ============================================================= -->
+            <section id="screen-4" class="screen">
+              <h2 class="screen-heading">Wrapped</h2>
+              <p class="screen-subtitle">A little recap of our year</p>
+
+              <div id="wrapped-grid" class="wrapped-grid"></div>
+
+              <div class="soundtrack-frame">
+                <div class="soundtrack-head">OUR TOP THREE SOUNDTRACK</div>
+                <div id="soundtrack-row" class="album-row"></div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 5 — HIGHLIGHTS (3D FLIPPABLE POLAROIDS)
+            ============================================================= -->
+            <section id="screen-5" class="screen">
+              <h2 class="screen-heading">Highlights</h2>
+              <p class="screen-subtitle">tap any polaroid to flip it</p>
+
+              <div class="carousel-wrap">
+                <button id="hl-prev" class="nav-arrow" aria-label="Previous photo">&lt;</button>
+                <div id="polaroid-scene" class="polaroid-scene">
+                  <div class="polaroid-inner">
+                    <div class="polaroid-face polaroid-front">
+                      <div id="hl-photo-box" class="photo-window"></div>
+                      <p id="hl-caption" class="photo-caption"></p>
+                    </div>
+                    <div class="polaroid-face polaroid-back">
+                      <div id="hl-date" class="polaroid-date-stamp"></div>
+                      <div id="hl-back-note" class="polaroid-back-note"></div>
+                      <div style="font-size:0.62rem; opacity:0.65; margin-top:14px;">(tap to flip back)</div>
+                    </div>
+                  </div>
+                </div>
+                <button id="hl-next" class="nav-arrow" aria-label="Next photo">&gt;</button>
+              </div>
+
+              <div id="hl-dots" class="dots-bar"></div>
+              <div class="flip-hint">Swipe or use arrows • Tap photo to read the back</div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 6 — 2027 SURPRISES (WHEEL, SCRATCH COUPON, WISH JAR)
+            ============================================================= -->
+            <section id="screen-6" class="screen">
+              <h2 class="screen-heading" style="font-size:1.95rem;"><span id="surprises-year">2027</span> Surprises</h2>
+              <p class="screen-subtitle">spin, scratch &amp; make a wish</p>
+
+              <div class="seg-tabs">
+                <button class="seg-btn active" data-tab="tab-wheel">🎡 Spin Wheel</button>
+                <button class="seg-btn" data-tab="tab-scratch">✨ Coupon</button>
+                <button class="seg-btn" data-tab="tab-wish">🫙 Wish Jar</button>
+              </div>
+
+              <!-- TAB 1: SPIN THE WHEEL -->
+              <div id="tab-wheel" class="tab-pane active">
+                <div class="wheel-stage">
+                  <div class="wheel-pointer"></div>
+                  <canvas id="wheel-canvas" width="460" height="460"></canvas>
+                  <button id="wheel-spin-btn" class="wheel-center-btn">SPIN</button>
+                </div>
+                <div style="font-size:0.64rem; color:var(--maroon-mid); text-align:center;">Tap SPIN to unlock a surprise!</div>
+                <div id="unlocked-chips" class="unlocked-chips"></div>
+              </div>
+
+              <!-- TAB 2: SCRATCH-OFF COUPON -->
+              <div id="tab-scratch" class="tab-pane">
+                <div class="scratch-wrap">
+                  <div class="scratch-under">
+                    <span id="sc-tag" class="scratch-tag">2027 VIP DATE PASS</span>
+                    <h3 id="sc-title" class="scratch-title"></h3>
+                    <p id="sc-desc" class="scratch-desc"></p>
+                  </div>
+                  <canvas id="scratch-canvas"></canvas>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button id="sc-reveal-btn" class="btn-maroon-pill" style="padding:8px 16px; font-size:0.74rem;">Reveal ✨</button>
+                  <button id="sc-reset-btn" class="btn-outline-pill">Reset Foil</button>
+                </div>
+              </div>
+
+              <!-- TAB 3: WISH JAR & PROMISE DECK -->
+              <div id="tab-wish" class="tab-pane">
+                <div class="wish-jar-box">
+                  <div class="jar-header">
+                    <svg class="jar-svg" viewBox="0 0 60 72" fill="none">
+                      <rect x="16" y="4" width="28" height="8" rx="3" fill="#58161B"/>
+                      <path d="M14 14 H46 L52 24 V60 C52 65 48 68 42 68 H18 C12 68 8 65 8 60 V24 Z" fill="#FFF7EE" stroke="#58161B" stroke-width="2.5"/>
+                      <circle cx="24" cy="48" r="5" fill="#E6C27A" opacity="0.85"/>
+                      <circle cx="37" cy="42" r="4" fill="#E6C27A" opacity="0.75"/>
+                      <circle cx="31" cy="56" r="4.5" fill="#58161B" opacity="0.25"/>
+                      <text x="30" y="34" text-anchor="middle" fill="#58161B" font-size="11">✦</text>
+                    </svg>
+                    <div>
+                      <div style="font-weight:700; font-size:0.78rem;">Our 2027 Wish Jar</div>
+                      <div style="font-size:0.62rem; color:var(--maroon-mid);">Drop a wish for this year ✨</div>
+                    </div>
+                  </div>
+                  <div id="wish-list" class="wish-list"></div>
+                  <form id="wish-form" class="wish-form">
+                    <input id="wish-input" class="wish-input" type="text" placeholder="Type a 2027 wish..." maxlength="110" />
+                    <button type="submit" class="btn-maroon-pill" style="padding:6px 12px; font-size:0.7rem;">Drop</button>
+                  </form>
+                </div>
+
+                <div class="promise-deck-box">
+                  <div style="font-family:'Inter',sans-serif; font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase; opacity:0.8;">2027 Promise Deck</div>
+                  <div id="promise-text" class="promise-text"></div>
+                  <button id="promise-next-btn" class="play-pill-btn">Draw Another Promise ✦</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 SCREEN 7 — FINAL LETTER & 3-TRACK VINYL PLAYER
+            ============================================================= -->
+            <section id="screen-7" class="screen">
+              <h2 class="screen-heading" style="font-size:1.72rem;">Happy New Year, My Love!</h2>
+              <p class="screen-subtitle" style="margin-bottom:10px;">play a track &amp; read the letter</p>
+
+              <div class="vinyl-player-box">
+                <div class="frosted-album-card">
+                  <div class="player-thumb">🎵</div>
+                  <div class="player-meta">
+                    <div id="vp-title" class="player-song"></div>
+                    <div id="vp-artist" class="player-artist"></div>
+                    <div class="player-controls-row">
+                      <button id="vp-toggle" class="play-pill-btn">▶ Play</button>
+                      <div id="vp-eq" class="eq-bars" aria-hidden="true">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <svg id="vp-disc" class="peeking-vinyl" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#171213" stroke="#2D2224" stroke-width="1.5"/>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#2B2123" stroke-width="1"/>
+                  <circle cx="50" cy="50" r="32" fill="none" stroke="#241B1D" stroke-width="1"/>
+                  <circle cx="50" cy="50" r="24" fill="none" stroke="#2F2426" stroke-width="1"/>
+                  <circle cx="50" cy="50" r="16" fill="#FCE1CC"/>
+                  <circle cx="50" cy="50" r="4" fill="#3D0E12"/>
+                </svg>
+
+                <audio id="vp-audio" preload="none"></audio>
+              </div>
+
+              <!-- Smart Embed Player (Spotify / YouTube / Apple Music) -->
+              <div id="vp-embed-wrap" class="embed-player-wrap"></div>
+
+              <div id="track-switcher" class="track-switcher"></div>
+              <div id="final-letter-el" class="final-letter-text" title="Tap to reveal full letter"></div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- External Back to Hub Button (Screens 4–7) -->
+      <div id="outer-back-wrap" class="outer-back-wrap">
+        <button id="outer-back-btn" class="star-btn-cream">★ Back to Gifts</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Wheel Prize Reveal Modal -->
+  <div id="prize-overlay" class="prize-overlay">
+    <div class="prize-card">
+      <h3 id="prize-title"></h3>
+      <div id="prize-media"></div>
+      <div id="prize-body" class="prize-body"></div>
+      <button id="prize-close-btn" class="btn-maroon-pill">Keep &amp; Close ★</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PUBLIC CREATOR STUDIO MODAL DRAWER
+  ====================================================================== -->
+  <div id="studio-backdrop" class="studio-backdrop">
+    <div class="studio-drawer">
+      <div class="studio-head">
+        <h3>✦ Gift Creator Studio</h3>
+        <button id="studio-close" class="studio-close" aria-label="Close studio">✕</button>
+      </div>
+
+      <div class="studio-mode-bar">
+        <button id="mode-quick-btn" class="mode-pill active">⚡ Quick Mode</button>
+        <button id="mode-full-btn" class="mode-pill">🎨 Full Custom Mode</button>
+      </div>
+
+      <div id="studio-body" class="studio-body"></div>
+
+      <div id="studio-banner" class="studio-banner"></div>
+
+      <div class="studio-footer">
+        <button id="btn-apply" class="sf-btn sf-primary">✓ Apply &amp; Preview</button>
+        <button id="btn-copy-link" class="sf-btn sf-outline">🔗 Copy Share Link</button>
+        <button id="btn-qr-tree" class="sf-btn sf-gold">🌳 Make 3D QR Tree</button>
+        <button id="btn-download-html" class="sf-btn sf-outline">⬇ Download Gift HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     *  TEMPLATE FLAGS & EDITABLE CONFIG
+     *  (When exported via "Download Gift HTML", HIDE_CREATOR becomes true.)
+     * ========================================================================
+     */
+    const HIDE_CREATOR = false;
+
+    const DEFAULT_CONFIG = {
+      recipient: "Suhani",
+      sender: "Prash",
+      year: "2027",
+
+      introLetter:
+        "Before you open this, I just want to remind you how much you mean to me and how grateful I am for you. I put this together with so much love, hoping it brings a smile to your face as we welcome the new year.\n\nThank you for being my favorite person and making every day so special. I hope you love it as much as I love you.",
+
+      wrappedStats: [
+        { label: "BEEN TOGETHER FOR", value: "Every best moment of 2026" },
+        { label: "BEST CORE MEMORY TOGETHER", value: "Our late-night talks & dates" },
+        { label: "MY FAVORITE THING ABOUT YOU", value: "Your laugh & how safe you feel" },
+        { label: "MOMENT I FELL EVEN HARDER", value: "When you smiled & time slowed down" }
+      ],
+
+      topSoundtrack: [
+        { title: "About You", artist: "The 1975", grad: "linear-gradient(135deg, #2D2A32, #6E1F25)" },
+        { title: "Meri Banogi Kya", artist: "Rito Riba", grad: "linear-gradient(135deg, #8B3A3A, #D49A6A)" },
+        { title: "Flower in a Hurricane", artist: "Our Song", grad: "linear-gradient(135deg, #3D1E2E, #8C4A56)" }
+      ],
+
+      highlights: [
+        {
+          src: "./photo1.jpg",
+          caption: "Our favorite photo together, still my favorite smile.",
+          date: "2026 • MEMORY 01",
+          backNote: "I still catch myself smiling every time I look at this one.",
+          grad: "linear-gradient(135deg, #7A232A, #421015)"
+        },
+        {
+          src: "./photo2.jpg",
+          caption: "One of my favorite dates — I'd relive it anytime.",
+          date: "2026 • MEMORY 02",
+          backNote: "Everything felt effortless with you that day.",
+          grad: "linear-gradient(135deg, #8E3538, #51151B)"
+        },
+        {
+          src: "./photo3.jpg",
+          caption: "A little moment from 2026 I never want to forget.",
+          date: "2026 • MEMORY 03",
+          backNote: "Proof that even ordinary days turn into core memories with you.",
+          grad: "linear-gradient(135deg, #6B1F2E, #3B0E16)"
+        },
+        {
+          src: "./photo4.jpg",
+          caption: "Laughing nonstop with you is still my favorite thing.",
+          date: "2026 • MEMORY 04",
+          backNote: "Nobody else makes me laugh like this. Ever.",
+          grad: "linear-gradient(135deg, #87323C, #471218)"
+        },
+        {
+          src: "./photo5.jpg",
+          caption: "Ending 2026 with you and stepping into 2027 together.",
+          date: "DEC 2026 • MEMORY 05",
+          backNote: "Here is to a hundred more photos just like this in 2027.",
+          grad: "linear-gradient(135deg, #6E2228, #3A0E12)"
+        }
+      ],
+
+      wheelSlices: [
+        {
+          label: "Voice Note",
+          type: "voice",
+          audioSrc: "./voicenote.mp3",
+          text: "Press play to hear a little New Year note I recorded just for you. (If you haven't added voicenote.mp3 yet, enjoy this warm chime & know I'm thinking of you right now!)"
+        },
+        {
+          label: "10 Things I Hate",
+          type: "text",
+          text: "10 Things I 'Hate' About You (Sarcastically):\n1. How you make every other hangout boring compared to you.\n2. How your laugh is way too contagious.\n3. How you always know when I'm overthinking.\n4. How you steal my hoodie and look better in it.\n5. How fast time flies when we're talking.\n6. How you remember tiny things I mention once.\n7. How cute you look when you're sleepy.\n8. How you're right 99% of the time.\n9. How you make me smile at my phone like an idiot.\n10. How impossible it is not to love you."
+        },
+        {
+          label: "Secret Photo Vault",
+          type: "photo",
+          photoSrc: "./secret-photo.jpg",
+          text: "A secret candid from the vault — my favorite unfiltered memory of us."
+        },
+        {
+          label: "Win Any Argument",
+          type: "text",
+          text: "🏆 OFFICIAL 2027 VIP PASS\n\nGood for ONE instant 'You're right, my bad' in any argument in 2027. Screenshot this card and cash it in whenever you want!"
+        },
+        {
+          label: "The 'Say Yes' Pass",
+          type: "text",
+          text: "🎟️ THE 'SAY YES' PASS\n\nGood for ONE spontaneous plan, coffee run, or random request in 2027 where I am legally not allowed to say no."
+        },
+        {
+          label: "2027 Fortune Teller",
+          type: "text",
+          text: "🔮 Your 2027 Fortune:\n• Many unplanned late-night talks & good food.\n• At least one unforgettable trip together.\n• Falling in love all over again every single month."
+        }
+      ],
+
+      scratchCoupon: {
+        tag: "2027 VIP DATE COUPON",
+        title: "Unplanned Coffee & Dessert Date",
+        desc: "Good for 1 cozy date night, my treat, zero excuses. Valid all through 2027!"
+      },
+
+      starterWish: "Prash: More late-night laughs & peaceful days with Suhani in 2027 ✨",
+
+      promises: [
+        "I promise to always listen, even at 2 AM.",
+        "I promise to take as many photos of you as you want until we get THE shot.",
+        "I promise to hype you up on every single win, big or small.",
+        "I promise to bring your favorite snacks when you've had a long day.",
+        "I promise to never stop trying to make you laugh.",
+        "I promise to plan more spontaneous dates in 2027.",
+        "I promise to be your safest place on hard days.",
+        "I promise to share my hoodies without complaining.",
+        "I promise to keep making little surprises like this for you.",
+        "I promise to choose you, every single day of 2027."
+      ],
+
+      vinylTracks: [
+        { title: "About You", artist: "The 1975", url: "", src: "./song1.mp3" },
+        { title: "Meri Banogi Kya", artist: "Rito Riba", url: "", src: "./song2.mp3" },
+        { title: "Flower in a Hurricane", artist: "Our Song", url: "", src: "./song3.mp3" }
+      ],
+
+      finalLetter:
+        "Happy New Year, my love. Looking back on this past year, I feel so lucky to have spent it with you. Thank you for being my safe place, my favorite person to talk to, and the sweetest part of every single day.\n\nAs we step into 2027, my biggest wish is to make even more memories with you. I cannot wait for more late-night calls, more songs shared, and all the little moments we will get to experience together. No matter what this new year brings, I am just so happy that I get to face it with you by my side.\n\nHere is to us, to a brighter year ahead, and to falling in love with you all over again every day. I love you so much.\n\nLove, Prash"
+    };
+
+    // Active runtime config (mutated by URL hash or Creator Studio)
+    let CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let hasCustomUploads = false;
+
+    /**
+     * ========================================================================
+     *  LOAD SHARED CONFIG FROM URL HASH (#gift=...) IF PRESENT
+     * ========================================================================
+     */
+    (function loadFromHash() {
+      try {
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#gift=")) {
+          const encoded = hash.slice(6);
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const parsed = JSON.parse(jsonStr);
+          CONFIG = deepMerge(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), parsed);
+        }
+      } catch (e) {
+        console.warn("Could not parse shared gift hash:", e);
+      }
+    })();
+
+    function deepMerge(target, src) {
+      for (const k in src) {
+        if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k]) && target[k]) {
+          deepMerge(target[k], src[k]);
+        } else if (src[k] !== undefined) {
+          target[k] = src[k];
+        }
+      }
+      return target;
+    }
+
+    /**
+     * ========================================================================
+     *  1. INLINE SVG JAGGED ZIG-ZAG PAPER CARD
+     * ========================================================================
+     */
+    (function buildJaggedPaper() {
+      const poly = document.getElementById("ticket-polygon");
+      const W = 400, H = 600, pts = [];
+      const topSteps = 22, sideSteps = 34;
+      for (let i = 0; i <= topSteps; i++) pts.push(`${((i / topSteps) * W).toFixed(1)},${i % 2 === 0 ? 10 : 2}`);
+      for (let i = 1; i <= sideSteps; i++) pts.push(`${i % 2 === 0 ? W - 10 : W - 2},${((i / sideSteps) * H).toFixed(1)}`);
+      for (let i = topSteps - 1; i >= 0; i--) pts.push(`${((i / topSteps) * W).toFixed(1)},${i % 2 === 0 ? H - 10 : H - 2}`);
+      for (let i = sideSteps - 1; i >= 1; i--) pts.push(`${i % 2 === 0 ? 10 : 2},${((i / sideSteps) * H).toFixed(1)}`);
+      poly.setAttribute("points", pts.join(" "));
+    })();
+
+    /**
+     * ========================================================================
+     *  2. BOKEH DUST + TAP-TO-LAUNCH FIREWORKS CANVAS
+     * ========================================================================
+     */
+    const Fireworks = (function initSky() {
+      const canvas = document.getElementById("sky-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const orbs = [];
+      const sparks = [];
+      const COLORS = ["#E6C27A", "#FCE1CC", "#F5A3B7", "#FFD98E", "#FFFFFF"];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < 28; i++) {
+        orbs.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 18 + 6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(Math.random() * 0.25 + 0.08),
+          alpha: Math.random() * 0.1 + 0.03
+        });
+      }
+
+      function burst(x, y, count = 34) {
+        const baseColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 3.6 + 1.4;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.018 + 0.014,
+            size: Math.random() * 2.4 + 1.2,
+            color: Math.random() > 0.3 ? baseColor : "#FCE1CC"
+          });
+        }
+      }
+
+      function celebrate() {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            burst(w * (0.18 + Math.random() * 0.64), h * (0.15 + Math.random() * 0.45), 42);
+          }, i * 240);
+        }
+      }
+
+      // Tap anywhere on background canvas to launch a firework
+      canvas.addEventListener("pointerdown", (e) => {
+        burst(e.clientX, e.clientY, 36);
+      });
+
+      document.getElementById("fw-fab").addEventListener("click", () => {
+        celebrate();
+      });
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Bokeh dust
+        for (const o of orbs) {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.y < -o.r * 2) { o.y = h + o.r; o.x = Math.random() * w; }
+          if (o.x < -o.r * 2) o.x = w + o.r;
+          if (o.x > w + o.r * 2) o.x = -o.r;
+          ctx.fillStyle = `rgba(252, 225, 204, ${o.alpha})`;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Fireworks sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.055; // gentle gravity
+          s.vx *= 0.985;
+          s.alpha -= s.decay;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      return { burst, celebrate };
+    })();
+
+    /**
+     * ========================================================================
+     *  3. LIVE IST COUNTDOWN (JAN 1, 2027 00:00:00 IST)
+     * ========================================================================
+     */
+    let previewMidnightActive = false;
+    function updateCountdown() {
+      const targetYear = parseInt(CONFIG.year, 10) || 2027;
+      document.getElementById("cd-target-year").textContent = targetYear;
+      const targetMs = new Date(`${targetYear}-01-01T00:00:00+05:30`).getTime();
+      const diff = targetMs - Date.now();
+      const el = document.getElementById("cd-display");
+
+      if (previewMidnightActive || diff <= 0) {
+        el.innerHTML = `<div class="cd-midnight-msg">✨ Happy New Year ${targetYear}! 🎆</div>`;
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+
+      el.innerHTML = `
+        <div class="cd-grid">
+          <div class="cd-cell"><div class="cd-num">${pad(d)}</div><div class="cd-unit">Days</div></div>
+          <div class="cd-cell"><div class="cd-num">${pad(h)}</div><div class="cd-unit">Hrs</div></div>
+          <div class="cd-cell"><div class="cd-num">${pad(m)}</div><div class="cd-unit">Min</div></div>
+          <div class="cd-cell"><div class="cd-num">${pad(s)}</div><div class="cd-unit">Sec</div></div>
+        </div>
+      `;
+    }
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("preview-midnight-btn").addEventListener("click", () => {
+      previewMidnightActive = !previewMidnightActive;
+      document.getElementById("preview-midnight-btn").textContent = previewMidnightActive
+        ? "Back to Countdown"
+        : "Preview Midnight 🎆";
+      updateCountdown();
+      if (previewMidnightActive) Fireworks.celebrate();
+    });
+
+    /**
+     * ========================================================================
+     *  4. NAVIGATION, TYPEWRITER & VISITED TILES
+     * ========================================================================
+     */
+    const VISITED_KEY = "ny2027_visited_tiles_v2";
+    let currentScreen = "screen-1";
+    const slotEl = document.getElementById("printer-slot");
+    const viewportEl = document.getElementById("ticket-viewport");
+    const outerBackWrap = document.getElementById("outer-back-wrap");
+
+    const visited = (() => {
+      try { return new Set(JSON.parse(localStorage.getItem(VISITED_KEY)) || []); }
+      catch { return new Set(); }
+    })();
+
+    function syncVisitedTiles() {
+      document.querySelectorAll("[data-tile]").forEach((btn) => {
+        if (visited.has(btn.dataset.tile)) btn.classList.add("visited");
+      });
+    }
+    syncVisitedTiles();
+
+    let introTimer = null, finalTimer = null;
+    function runTypewriter(el, fullText, speed, timerSetter) {
+      let idx = 0;
+      let done = false;
+      el.innerHTML = "";
+      const caret = document.createElement("span");
+      caret.className = "type-caret";
+      el.appendChild(caret);
+
+      el.onclick = () => {
+        if (!done) {
+          clearTimeout(timerSetter(null));
+          done = true;
+          el.textContent = fullText;
+        }
+      };
+
+      function tick() {
+        if (idx < fullText.length) {
+          caret.insertAdjacentText("beforebegin", fullText[idx++]);
+          timerSetter(setTimeout(tick, speed));
+        } else {
+          done = true;
+          setTimeout(() => caret.remove(), 700);
+        }
+      }
+      tick();
+    }
+
+    function goTo(targetId) {
+      if (targetId === currentScreen) return;
+      const cur = document.getElementById(currentScreen);
+      const nxt = document.getElementById(targetId);
+      if (!nxt) return;
+
+      cur.classList.remove("visible");
+      setTimeout(() => {
+        cur.classList.remove("active");
+        nxt.classList.add("active");
+        void nxt.offsetWidth;
+        nxt.classList.add("visible");
+        currentScreen = targetId;
+
+        const showSlot = targetId === "screen-1" || targetId === "screen-2";
+        slotEl.classList.toggle("hidden-slot", !showSlot);
+        viewportEl.classList.toggle("no-slot", !showSlot);
+
+        const showOuterBack = ["screen-4", "screen-5", "screen-6", "screen-7"].includes(targetId);
+        outerBackWrap.classList.toggle("show", showOuterBack);
+
+        if (targetId === "screen-2") {
+          clearTimeout(introTimer);
+          runTypewriter(document.getElementById("intro-letter-el"), CONFIG.introLetter, 18, (t) => (introTimer = t));
+        }
+        if (targetId === "screen-6") {
+          drawWheel();
+          initScratchCanvas();
+        }
+        if (targetId === "screen-7") {
+          clearTimeout(finalTimer);
+          runTypewriter(document.getElementById("final-letter-el"), CONFIG.finalLetter, 14, (t) => (finalTimer = t));
+        }
+      }, 200);
+    }
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tile) {
+          visited.add(btn.dataset.tile);
+          try { localStorage.setItem(VISITED_KEY, JSON.stringify([...visited])); } catch {}
+          syncVisitedTiles();
+        }
+        goTo(btn.dataset.goto);
+      });
+    });
+    document.getElementById("outer-back-btn").addEventListener("click", () => goTo("screen-3"));
+
+    /**
+     * ========================================================================
+     *  5. RENDER ALL DYNAMIC CONTENT FROM CONFIG
+     * ========================================================================
+     */
+    let hlIdx = 0;
+    let promiseIdx = 0;
+    let activeTrackIdx = 0;
+
+    function renderAllFromConfig() {
+      document.title = `Happy New Year ${CONFIG.year}, ${CONFIG.recipient}`;
+      document.getElementById("cover-year").textContent = CONFIG.year;
+      document.getElementById("cover-dedication").textContent = `For ${CONFIG.recipient} • From ${CONFIG.sender}`;
+      document.getElementById("intro-recipient").textContent = CONFIG.recipient;
+      document.getElementById("surprises-year").textContent = CONFIG.year;
+
+      // Hub 4 digits
+      const yr = String(CONFIG.year || "2027").padEnd(4, "7");
+      for (let i = 0; i < 4; i++) {
+        const dEl = document.getElementById(`hub-d${i}`);
+        if (dEl) dEl.textContent = yr[i];
+      }
+
+      updateCountdown();
+
+      // Screen 4: Wrapped
+      document.getElementById("wrapped-grid").innerHTML = CONFIG.wrappedStats.map((s) => `
+        <div class="stat-box">
+          <div class="stat-box-head">${escapeHtml(s.label)}</div>
+          <div class="stat-box-body">${escapeHtml(s.value)}</div>
+        </div>
+      `).join("");
+
+      const stRow = document.getElementById("soundtrack-row");
+      stRow.innerHTML = CONFIG.topSoundtrack.map((song, i) => `
+        <div class="mini-polaroid">
+          <div class="album-art" style="background:${song.grad || 'linear-gradient(135deg,#58161B,#8F2D35)'}">
+            <span style="color:#FCE1CC; font-family:'Pacifico',cursive; font-size:1.1rem;">♪ ${i + 1}</span>
+          </div>
+          <div class="album-title">${escapeHtml(song.title)}</div>
+          <div class="album-artist">${escapeHtml(song.artist)}</div>
+        </div>
+      `).join("");
+
+      // Screen 5: Polaroids
+      renderPolaroid(hlIdx);
+
+      // Screen 6: Scratch Coupon, Wheel, Wish Jar, Promises
+      document.getElementById("sc-tag").textContent = CONFIG.scratchCoupon.tag;
+      document.getElementById("sc-title").textContent = CONFIG.scratchCoupon.title;
+      document.getElementById("sc-desc").textContent = CONFIG.scratchCoupon.desc;
+      drawWheel();
+      renderWishes();
+      document.getElementById("promise-text").textContent = `“${CONFIG.promises[promiseIdx % CONFIG.promises.length]}”`;
+
+      // Screen 7: Vinyl Tracks
+      renderTrackSwitcher();
+      selectTrack(activeTrackIdx, false);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * ========================================================================
+     *  6. SCREEN 5 — 3D FLIPPABLE POLAROIDS
+     * ========================================================================
+     */
+    const polaroidScene = document.getElementById("polaroid-scene");
+    polaroidScene.addEventListener("click", () => {
+      polaroidScene.classList.toggle("flipped");
+    });
+
+    function renderPolaroid(i) {
+      hlIdx = (i + CONFIG.highlights.length) % CONFIG.highlights.length;
+      polaroidScene.classList.remove("flipped");
+      const item = CONFIG.highlights[hlIdx];
+      const box = document.getElementById("hl-photo-box");
+      document.getElementById("hl-caption").textContent = item.caption;
+      document.getElementById("hl-date").textContent = item.date || `MEMORY #${hlIdx + 1}`;
+      document.getElementById("hl-back-note").textContent = item.backNote || item.caption;
+
+      box.style.background = item.grad || "linear-gradient(135deg,#7A232A,#421015)";
+      box.innerHTML = "";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption;
+      img.onerror = () => {
+        box.innerHTML = `
+          <div style="text-align:center; color:#FCE1CC; padding:16px;">
+            <div style="font-size:2rem; margin-bottom:6px;">📷</div>
+            <div style="font-family:'Pacifico',cursive; font-size:1.05rem;">Memory #${hlIdx + 1}</div>
+            <div style="font-size:0.62rem; opacity:0.8; margin-top:4px;">Upload in Creator Studio</div>
+          </div>
+        `;
+      };
+      box.appendChild(img);
+
+      const dotsEl = document.getElementById("hl-dots");
+      dotsEl.innerHTML = CONFIG.highlights.map((_, d) =>
+        `<button class="p-dot ${d === hlIdx ? 'active' : ''}" data-d="${d}" aria-label="Photo ${d + 1}"></button>`
+      ).join("");
+      dotsEl.querySelectorAll("[data-d]").forEach((dot) => {
+        dot.addEventListener("click", () => renderPolaroid(parseInt(dot.dataset.d, 10)));
+      });
+    }
+
+    document.getElementById("hl-prev").addEventListener("click", () => renderPolaroid(hlIdx - 1));
+    document.getElementById("hl-next").addEventListener("click", () => renderPolaroid(hlIdx + 1));
+
+    let touchStartX = 0;
+    polaroidScene.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    polaroidScene.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) renderPolaroid(dx < 0 ? hlIdx + 1 : hlIdx - 1);
+    }, { passive: true });
+
+    /**
+     * ========================================================================
+     *  7. SCREEN 6 — SURPRISES TABS, SPIN-THE-WHEEL, SCRATCH COUPON, WISH JAR
+     * ========================================================================
+     */
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "tab-scratch") initScratchCanvas();
+      });
+    });
+
+    // --- 6-SLICE VINTAGE SPIN-THE-WHEEL ---
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    const unlockedPrizes = new Set();
+
+    function drawWheel() {
+      const canvas = document.getElementById("wheel-canvas");
+      const ctx = canvas.getContext("2d");
+      const cx = 230, cy = 230, r = 224;
+      const slices = CONFIG.wheelSlices;
+      const arc = (Math.PI * 2) / slices.length;
+      const colors = ["#58161B", "#E6C27A", "#7A232A", "#F5D7B8", "#4A1217", "#D9A95E"];
+      const textColors = ["#FCE1CC", "#3D0E12", "#FCE1CC", "#58161B", "#FCE1CC", "#3D0E12"];
+
+      ctx.clearRect(0, 0, 460, 460);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(wheelAngle);
+
+      slices.forEach((slice, i) => {
+        const start = i * arc - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r, start, start + arc);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.strokeStyle = "#FCE1CC";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(start + arc / 2);
+        ctx.fillStyle = textColors[i % textColors.length];
+        ctx.font = "bold 17px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        const shortLabel = slice.label.length > 16 ? slice.label.slice(0, 15) + "…" : slice.label;
+        ctx.fillText(shortLabel, r - 20, 0);
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    document.getElementById("wheel-spin-btn").addEventListener("click", () => {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      const slices = CONFIG.wheelSlices;
+      const targetIdx = Math.floor(Math.random() * slices.length);
+      const sliceArc = (Math.PI * 2) / slices.length;
+      const targetStop = (Math.PI * 2) - (targetIdx * sliceArc + sliceArc / 2);
+      const spins = (Math.PI * 2) * (5 + Math.floor(Math.random() * 3));
+      const startAngle = wheelAngle;
+      const finalAngle = startAngle + spins + ((targetStop - (startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+      const duration = 3600;
+      const startTime = performance.now();
+
+      function anim(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + (finalAngle - startAngle) * ease;
+        drawWheel();
+        if (t < 1) {
+          requestAnimationFrame(anim);
+        } else {
+          wheelSpinning = false;
+          unlockedPrizes.add(targetIdx);
+          renderUnlockedChips();
+          openPrizeModal(targetIdx);
+          Fireworks.celebrate();
+        }
+      }
+      requestAnimationFrame(anim);
+    });
+
+    function renderUnlockedChips() {
+      const wrap = document.getElementById("unlocked-chips");
+      wrap.innerHTML = [...unlockedPrizes].map((idx) =>
+        `<button class="prize-chip" data-pidx="${idx}">★ ${escapeHtml(CONFIG.wheelSlices[idx].label)}</button>`
+      ).join("");
+      wrap.querySelectorAll("[data-pidx]").forEach((btn) => {
+        btn.addEventListener("click", () => openPrizeModal(parseInt(btn.dataset.pidx, 10)));
+      });
+    }
+
+    let voiceAudioEl = null;
+    function openPrizeModal(idx) {
+      const slice = CONFIG.wheelSlices[idx];
+      document.getElementById("prize-title").textContent = slice.label;
+      document.getElementById("prize-body").textContent = slice.text;
+      const media = document.getElementById("prize-media");
+      media.innerHTML = "";
+
+      if (slice.type === "photo") {
+        const img = document.createElement("img");
+        img.className = "prize-photo";
+        img.src = slice.photoSrc || "./secret-photo.jpg";
+        img.onerror = () => {
+          media.innerHTML = `<div style="background:var(--maroon); color:var(--cream); padding:20px; border-radius:10px; margin-bottom:10px; font-size:0.75rem;">📷 Secret Photo Vault<br/><span style="opacity:0.75;">Add secret-photo.jpg or upload in Creator Studio</span></div>`;
+        };
+        media.appendChild(img);
+      } else if (slice.type === "voice") {
+        const btn = document.createElement("button");
+        btn.className = "btn-maroon-pill";
+        btn.style.marginBottom = "10px";
+        btn.textContent = "▶ Play Voice Note";
+        btn.onclick = () => {
+          if (voiceAudioEl) { voiceAudioEl.pause(); voiceAudioEl = null; }
+          voiceAudioEl = new Audio(slice.audioSrc || "./voicenote.mp3");
+          voiceAudioEl.play().catch(() => {
+            playGentleChime();
+            btn.textContent = "♪ Playing Warm Chime Fallback";
+          });
+        };
+        media.appendChild(btn);
+      }
+
+      document.getElementById("prize-overlay").classList.add("open");
+    }
+
+    document.getElementById("prize-close-btn").addEventListener("click", () => {
+      if (voiceAudioEl) { voiceAudioEl.pause(); voiceAudioEl = null; }
+      document.getElementById("prize-overlay").classList.remove("open");
+    });
+
+    // --- METALLIC SCRATCH-OFF DATE COUPON ---
+    let scratchDone = false;
+    function initScratchCanvas() {
+      const canvas = document.getElementById("scratch-canvas");
+      const wrap = canvas.parentElement;
+      if (!wrap.clientWidth) return;
+      canvas.width = wrap.clientWidth;
+      canvas.height = wrap.clientHeight;
+      canvas.classList.remove("revealed");
+      scratchDone = false;
+
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#D4AF6A");
+      grad.addColorStop(0.5, "#F3D99B");
+      grad.addColorStop(1, "#B88A3E");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "rgba(88, 22, 27, 0.72)";
+      ctx.font = "bold 15px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✦ SCRATCH TO REVEAL ✦", canvas.width / 2, canvas.height / 2 + 5);
+
+      let drawing = false;
+      function scratchAt(e) {
+        if (scratchDone) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+        const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchPercent(canvas, ctx);
+      }
+
+      canvas.onpointerdown = (e) => { drawing = true; scratchAt(e); };
+      canvas.onpointermove = (e) => { if (drawing) scratchAt(e); };
+      window.addEventListener("pointerup", () => { drawing = false; });
+    }
+
+    function checkScratchPercent(canvas, ctx) {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      for (let i = 3; i < data.length; i += 64) {
+        if (data[i] === 0) cleared++;
+      }
+      if (cleared / (data.length / 64) > 0.5) {
+        revealCoupon();
+      }
+    }
+
+    function revealCoupon() {
+      if (scratchDone) return;
+      scratchDone = true;
+      document.getElementById("scratch-canvas").classList.add("revealed");
+      Fireworks.celebrate();
+    }
+    document.getElementById("sc-reveal-btn").addEventListener("click", revealCoupon);
+    document.getElementById("sc-reset-btn").addEventListener("click", initScratchCanvas);
+
+    // --- WISH JAR & PROMISE DECK ---
+    const WISH_KEY = "ny2027_wishes_v2";
+    function getWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WISH_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch {}
+      return [CONFIG.starterWish];
+    }
+    function renderWishes() {
+      const list = document.getElementById("wish-list");
+      list.innerHTML = getWishes().map((w) => `<div class="wish-item">✦ ${escapeHtml(w)}</div>`).join("");
+    }
+    document.getElementById("wish-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("wish-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      const arr = getWishes();
+      arr.unshift(val);
+      try { localStorage.setItem(WISH_KEY, JSON.stringify(arr)); } catch {}
+      inp.value = "";
+      renderWishes();
+      Fireworks.burst(window.innerWidth / 2, window.innerHeight * 0.3, 24);
+    });
+
+    document.getElementById("promise-next-btn").addEventListener("click", () => {
+      promiseIdx = (promiseIdx + 1) % CONFIG.promises.length;
+      document.getElementById("promise-text").textContent = `“${CONFIG.promises[promiseIdx]}”`;
+    });
+
+    /**
+     * ========================================================================
+     *  8. SCREEN 7 — SMART 3-TRACK VINYL PLAYER
+     *     (SPOTIFY, YOUTUBE, APPLE MUSIC, LOCAL FILE + WEB AUDIO FALLBACK)
+     * ========================================================================
+     */
+    const vpAudio = document.getElementById("vp-audio");
+    const vpToggle = document.getElementById("vp-toggle");
+    const vpDisc = document.getElementById("vp-disc");
+    const vpEq = document.getElementById("vp-eq");
+    const vpEmbedWrap = document.getElementById("vp-embed-wrap");
+    let vpPlaying = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+
+    function detectMusicSource(track) {
+      const rawUrl = (track && track.url ? track.url.trim() : "");
+      if (rawUrl) {
+        // Spotify Track
+        const spMatch = rawUrl.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?track\/([a-zA-Z0-9]+)/i);
+        if (spMatch) {
+          return {
+            kind: "spotify",
+            badge: "Spotify",
+            embedUrl: `https://open.spotify.com/embed/track/${spMatch[1]}?utm_source=generator&theme=0`,
+            height: 152
+          };
+        }
+        // YouTube / YouTube Music / Shorts / youtu.be
+        const ytMatch = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|music\.youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        if (ytMatch) {
+          return {
+            kind: "youtube",
+            badge: "YouTube",
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?enablejsapi=1`,
+            height: 165
+          };
+        }
+        // Apple Music
+        if (/music\.apple\.com\//i.test(rawUrl)) {
+          return {
+            kind: "apple",
+            badge: "Apple Music",
+            embedUrl: rawUrl.replace(/https?:\/\/music\.apple\.com/i, "https://embed.music.apple.com"),
+            height: 175
+          };
+        }
+      }
+      if (track && track.src && track.src.startsWith("data:audio")) {
+        return { kind: "file", badge: "File" };
+      }
+      if (track && track.src && /\.(mp3|m4a|wav|ogg)$/i.test(track.src)) {
+        return { kind: "file", badge: "Audio" };
+      }
+      return { kind: "chime", badge: "Chime" };
+    }
+
+    const MELODIES = [
+      [261.63, 329.63, 392.0, 493.88, 392.0, 329.63],
+      [293.66, 369.99, 440.0, 554.37, 440.0, 369.99],
+      [220.0, 261.63, 329.63, 392.0, 329.63, 261.63]
+    ];
+
+    function playGentleChime() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.05, now + i * 0.14 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 1.25);
+        });
+      } catch {}
+    }
+
+    function stopFallbackMelody() {
+      if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
+    }
+
+    function startFallbackMelody(trackIndex) {
+      stopFallbackMelody();
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const notes = MELODIES[trackIndex % MELODIES.length];
+        let step = 0;
+        const tick = () => {
+          if (!vpPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.04, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.9);
+          step++;
+        };
+        tick();
+        melodyTimer = setInterval(tick, 680);
+      } catch {}
+    }
+
+    function setVinylUI(isPlaying, isEmbed = false) {
+      vpPlaying = isPlaying;
+      vpDisc.classList.toggle("playing", isPlaying);
+      vpEq.classList.toggle("playing", isPlaying);
+      if (isEmbed) {
+        vpToggle.textContent = isPlaying ? "💿 Spinning" : "💿 Spin Disc";
+      } else {
+        vpToggle.textContent = isPlaying ? "⏸ Pause" : "▶ Play";
+      }
+    }
+
+    function renderTrackSwitcher() {
+      const sw = document.getElementById("track-switcher");
+      sw.innerHTML = CONFIG.vinylTracks.map((t, i) => {
+        const srcInfo = detectMusicSource(t);
+        return `
+          <button class="track-btn ${i === activeTrackIdx ? 'active' : ''}" data-tidx="${i}">
+            <span class="track-btn-title">♪ ${escapeHtml(t.title)}</span>
+            <span class="track-badge">${srcInfo.badge}</span>
+          </button>
+        `;
+      }).join("");
+      sw.querySelectorAll("[data-tidx]").forEach((btn) => {
+        btn.addEventListener("click", () => selectTrack(parseInt(btn.dataset.tidx, 10), true));
+      });
+    }
+
+    function selectTrack(idx, autoPlay) {
+      activeTrackIdx = idx;
+      const t = CONFIG.vinylTracks[idx] || CONFIG.vinylTracks[0];
+      const srcInfo = detectMusicSource(t);
+      document.getElementById("vp-title").textContent = t.title;
+      document.getElementById("vp-artist").textContent = `${t.artist} • ${srcInfo.badge}`;
+
+      vpAudio.pause();
+      stopFallbackMelody();
+      renderTrackSwitcher();
+
+      if (srcInfo.embedUrl) {
+        vpEmbedWrap.innerHTML = `<iframe src="${srcInfo.embedUrl}" height="${srcInfo.height}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        vpEmbedWrap.classList.add("show");
+        setVinylUI(true, true);
+      } else {
+        vpEmbedWrap.innerHTML = "";
+        vpEmbedWrap.classList.remove("show");
+        vpAudio.src = t.src || "";
+        if (autoPlay) {
+          setVinylUI(true, false);
+          vpAudio.play().catch(() => startFallbackMelody(idx));
+        } else {
+          setVinylUI(false, false);
+        }
+      }
+    }
+
+    vpToggle.addEventListener("click", async () => {
+      const t = CONFIG.vinylTracks[activeTrackIdx] || CONFIG.vinylTracks[0];
+      const srcInfo = detectMusicSource(t);
+      if (srcInfo.embedUrl) {
+        setVinylUI(!vpPlaying, true);
+        return;
+      }
+      if (vpPlaying) {
+        vpAudio.pause();
+        stopFallbackMelody();
+        setVinylUI(false, false);
+        return;
+      }
+      setVinylUI(true, false);
+      try {
+        await vpAudio.play();
+        stopFallbackMelody();
+      } catch {
+        startFallbackMelody(activeTrackIdx);
+      }
+    });
+
+    /**
+     * ========================================================================
+     *  9. PUBLIC CREATOR STUDIO (QUICK MODE + FULL CUSTOM + 3D QR TREE)
+     * ========================================================================
+     */
+    const creatorFab = document.getElementById("creator-fab");
+    const studioBackdrop = document.getElementById("studio-backdrop");
+    const studioBody = document.getElementById("studio-body");
+    const studioBanner = document.getElementById("studio-banner");
+    let studioMode = "quick";
+    let draftConfig = null;
+
+    if (HIDE_CREATOR || new URLSearchParams(window.location.search).get("view") === "1") {
+      creatorFab.classList.add("hidden");
+    }
+
+    creatorFab.addEventListener("click", () => {
+      draftConfig = JSON.parse(JSON.stringify(CONFIG));
+      studioBanner.classList.remove("show");
+      renderStudioForm();
+      studioBackdrop.classList.add("open");
+    });
+
+    document.getElementById("studio-close").addEventListener("click", () => {
+      studioBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("mode-quick-btn").addEventListener("click", () => {
+      studioMode = "quick";
+      document.getElementById("mode-quick-btn").classList.add("active");
+      document.getElementById("mode-full-btn").classList.remove("active");
+      renderStudioForm();
+    });
+
+    document.getElementById("mode-full-btn").addEventListener("click", () => {
+      studioMode = "full";
+      document.getElementById("mode-full-btn").classList.add("active");
+      document.getElementById("mode-quick-btn").classList.remove("active");
+      renderStudioForm();
+    });
+
+    // Client-side image compression via Canvas
+    function compressImageFile(file, maxDim = 680, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const ratio = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const c = document.createElement("canvas");
+            c.width = width;
+            c.height = height;
+            c.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(c.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readAudioFile(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function renderStudioForm() {
+      if (studioMode === "quick") {
+        studioBody.innerHTML = `
+          <div class="ed-group">
+            <div class="ed-group-title">1. Names &amp; Year</div>
+            <div class="ed-row">
+              <div class="ed-field"><label>Recipient Name</label><input type="text" data-bind="recipient" value="${escapeHtml(draftConfig.recipient)}" /></div>
+              <div class="ed-field"><label>Your Name</label><input type="text" data-bind="sender" value="${escapeHtml(draftConfig.sender)}" /></div>
+            </div>
+            <div class="ed-field"><label>Year</label><input type="text" data-bind="year" value="${escapeHtml(draftConfig.year)}" maxlength="4" /></div>
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-title">2. Upload 5 Polaroid Photos (Auto-Compressed)</div>
+            ${draftConfig.highlights.map((h, i) => `
+              <div class="ed-field">
+                <label>Polaroid #${i + 1}</label>
+                <div class="ed-file-row">
+                  <input type="file" accept="image/*" data-photo-idx="${i}" />
+                  <span class="ed-badge-ok" id="q-pstat-${i}">${h.src.startsWith("data:") ? "✓ Uploaded" : ""}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-title">3. Top 3 Songs (Spotify, YouTube, Apple Music or File)</div>
+            ${draftConfig.topSoundtrack.map((s, i) => {
+              const vt = draftConfig.vinylTracks[i] || { url: "", src: "" };
+              const badge = detectMusicSource(vt).badge;
+              return `
+                <div style="border-bottom:1px dashed rgba(88,22,27,0.18); padding-bottom:8px; margin-bottom:10px;">
+                  <div class="ed-row">
+                    <div class="ed-field"><label>Song #${i + 1} Title</label><input type="text" data-song-title="${i}" value="${escapeHtml(s.title)}" /></div>
+                    <div class="ed-field"><label>Artist</label><input type="text" data-song-artist="${i}" value="${escapeHtml(s.artist)}" /></div>
+                  </div>
+                  <div class="ed-field">
+                    <label>Spotify / YouTube / Apple Music Link <span class="smart-url-badge" id="q-sbadge-${i}">${badge}</span></label>
+                    <input type="text" data-vt-url="${i}" placeholder="Paste Spotify, YouTube, or Apple Music URL..." value="${escapeHtml(vt.url || "")}" />
+                  </div>
+                  <div class="ed-field">
+                    <label>Or Upload Audio File (.mp3 / .m4a)</label>
+                    <input type="file" accept="audio/*" data-vt-audio="${i}" />
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        studioBody.innerHTML = `
+          <details class="ed-acc" open>
+            <summary>Names, Year &amp; Letters <span>▾</span></summary>
+            <div class="acc-inner">
+              <div class="ed-row">
+                <div class="ed-field"><label>Recipient</label><input type="text" data-bind="recipient" value="${escapeHtml(draftConfig.recipient)}" /></div>
+                <div class="ed-field"><label>Sender</label><input type="text" data-bind="sender" value="${escapeHtml(draftConfig.sender)}" /></div>
+              </div>
+              <div class="ed-field"><label>Year</label><input type="text" data-bind="year" value="${escapeHtml(draftConfig.year)}" maxlength="4" /></div>
+              <div class="ed-field"><label>Intro Letter</label><textarea data-bind="introLetter">${escapeHtml(draftConfig.introLetter)}</textarea></div>
+              <div class="ed-field"><label>Final Letter</label><textarea data-bind="finalLetter">${escapeHtml(draftConfig.finalLetter)}</textarea></div>
+            </div>
+          </details>
+
+          <details class="ed-acc">
+            <summary>Wrapped 2026 (4 Cards) <span>▾</span></summary>
+            <div class="acc-inner">
+              ${draftConfig.wrappedStats.map((w, i) => `
+                <div class="ed-field">
+                  <label>${escapeHtml(w.label)}</label>
+                  <input type="text" data-wrap-val="${i}" value="${escapeHtml(w.value)}" />
+                </div>
+              `).join("")}
+            </div>
+          </details>
+
+          <details class="ed-acc">
+            <summary>5 Flippable Polaroids <span>▾</span></summary>
+            <div class="acc-inner">
+              ${draftConfig.highlights.map((h, i) => `
+                <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
+                  <div class="ed-field"><label>Photo #${i + 1}</label><input type="file" accept="image/*" data-photo-idx="${i}" /></div>
+                  <div class="ed-field"><label>Front Caption</label><input type="text" data-hl-cap="${i}" value="${escapeHtml(h.caption)}" /></div>
+                  <div class="ed-row">
+                    <div class="ed-field"><label>Date Stamp</label><input type="text" data-hl-date="${i}" value="${escapeHtml(h.date)}" /></div>
+                    <div class="ed-field"><label>Back Note</label><input type="text" data-hl-note="${i}" value="${escapeHtml(h.backNote)}" /></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </details>
+
+          <details class="ed-acc">
+            <summary>6-Slice Spin-the-Wheel <span>▾</span></summary>
+            <div class="acc-inner">
+              ${draftConfig.wheelSlices.map((s, i) => `
+                <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
+                  <div class="ed-field"><label>Slice #${i + 1} Label</label><input type="text" data-wh-label="${i}" value="${escapeHtml(s.label)}" /></div>
+                  <div class="ed-field"><label>Reveal Text</label><textarea data-wh-text="${i}">${escapeHtml(s.text)}</textarea></div>
+                  ${s.type === "voice" ? `<div class="ed-field"><label>Optional Voice Note MP3</label><input type="file" accept="audio/*" data-wh-voice="${i}" /></div>` : ""}
+                  ${s.type === "photo" ? `<div class="ed-field"><label>Secret Vault Photo</label><input type="file" accept="image/*" data-wh-photo="${i}" /></div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </details>
+
+          <details class="ed-acc">
+            <summary>Scratch Coupon, Wish Jar &amp; Promises <span>▾</span></summary>
+            <div class="acc-inner">
+              <div class="ed-field"><label>Coupon Title</label><input type="text" data-sc="title" value="${escapeHtml(draftConfig.scratchCoupon.title)}" /></div>
+              <div class="ed-field"><label>Coupon Description</label><input type="text" data-sc="desc" value="${escapeHtml(draftConfig.scratchCoupon.desc)}" /></div>
+              <div class="ed-field"><label>Starter Wish</label><input type="text" data-bind="starterWish" value="${escapeHtml(draftConfig.starterWish)}" /></div>
+              <div class="ed-field"><label>10 Promises (one per line)</label><textarea data-promises="1">${escapeHtml(draftConfig.promises.join("\n"))}</textarea></div>
+            </div>
+          </details>
+
+          <details class="ed-acc">
+            <summary>3 Vinyl Player Tracks (Spotify / YouTube / Apple / File) <span>▾</span></summary>
+            <div class="acc-inner">
+              ${draftConfig.vinylTracks.map((t, i) => {
+                const badge = detectMusicSource(t).badge;
+                return `
+                  <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
+                    <div class="ed-row">
+                      <div class="ed-field"><label>Track #${i + 1} Title</label><input type="text" data-vt-title="${i}" value="${escapeHtml(t.title)}" /></div>
+                      <div class="ed-field"><label>Artist</label><input type="text" data-vt-artist="${i}" value="${escapeHtml(t.artist)}" /></div>
+                    </div>
+                    <div class="ed-field">
+                      <label>Spotify / YouTube / Apple Music Link <span class="smart-url-badge" id="f-sbadge-${i}">${badge}</span></label>
+                      <input type="text" data-vt-url="${i}" placeholder="Paste Spotify, YouTube, or Apple Music URL..." value="${escapeHtml(t.url || "")}" />
+                    </div>
+                    <div class="ed-field"><label>Or Upload Audio File</label><input type="file" accept="audio/*" data-vt-audio="${i}" /></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </details>
+        `;
+      }
+      bindStudioEvents();
+    }
+
+    function bindStudioEvents() {
+      studioBody.querySelectorAll("[data-bind]").forEach((el) => {
+        el.oninput = () => { draftConfig[el.dataset.bind] = el.value; };
+      });
+      studioBody.querySelectorAll("[data-song-title]").forEach((el) => {
+        el.oninput = () => {
+          const i = +el.dataset.songTitle;
+          draftConfig.topSoundtrack[i].title = el.value;
+          if (draftConfig.vinylTracks[i]) draftConfig.vinylTracks[i].title = el.value;
+        };
+      });
+      studioBody.querySelectorAll("[data-song-artist]").forEach((el) => {
+        el.oninput = () => {
+          const i = +el.dataset.songArtist;
+          draftConfig.topSoundtrack[i].artist = el.value;
+          if (draftConfig.vinylTracks[i]) draftConfig.vinylTracks[i].artist = el.value;
+        };
+      });
+      studioBody.querySelectorAll("[data-wrap-val]").forEach((el) => {
+        el.oninput = () => { draftConfig.wrappedStats[+el.dataset.wrapVal].value = el.value; };
+      });
+      studioBody.querySelectorAll("[data-hl-cap]").forEach((el) => {
+        el.oninput = () => { draftConfig.highlights[+el.dataset.hlCap].caption = el.value; };
+      });
+      studioBody.querySelectorAll("[data-hl-date]").forEach((el) => {
+        el.oninput = () => { draftConfig.highlights[+el.dataset.hlDate].date = el.value; };
+      });
+      studioBody.querySelectorAll("[data-hl-note]").forEach((el) => {
+        el.oninput = () => { draftConfig.highlights[+el.dataset.hlNote].backNote = el.value; };
+      });
+      studioBody.querySelectorAll("[data-wh-label]").forEach((el) => {
+        el.oninput = () => { draftConfig.wheelSlices[+el.dataset.whLabel].label = el.value; };
+      });
+      studioBody.querySelectorAll("[data-wh-text]").forEach((el) => {
+        el.oninput = () => { draftConfig.wheelSlices[+el.dataset.whText].text = el.value; };
+      });
+      studioBody.querySelectorAll("[data-sc]").forEach((el) => {
+        el.oninput = () => { draftConfig.scratchCoupon[el.dataset.sc] = el.value; };
+      });
+      studioBody.querySelectorAll("[data-promises]").forEach((el) => {
+        el.oninput = () => {
+          const lines = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
+          if (lines.length) draftConfig.promises = lines;
+        };
+      });
+      studioBody.querySelectorAll("[data-vt-title]").forEach((el) => {
+        el.oninput = () => { draftConfig.vinylTracks[+el.dataset.vtTitle].title = el.value; };
+      });
+      studioBody.querySelectorAll("[data-vt-artist]").forEach((el) => {
+        el.oninput = () => { draftConfig.vinylTracks[+el.dataset.vtArtist].artist = el.value; };
+      });
+      studioBody.querySelectorAll("[data-vt-url]").forEach((el) => {
+        el.oninput = () => {
+          const i = +el.dataset.vtUrl;
+          draftConfig.vinylTracks[i].url = el.value.trim();
+          const bText = detectMusicSource(draftConfig.vinylTracks[i]).badge;
+          const qb = document.getElementById(`q-sbadge-${i}`);
+          const fb = document.getElementById(`f-sbadge-${i}`);
+          if (qb) qb.textContent = bText;
+          if (fb) fb.textContent = bText;
+        };
+      });
+      studioBody.querySelectorAll("[data-wh-photo]").forEach((inp) => {
+        inp.onchange = async () => {
+          if (!inp.files[0]) return;
+          draftConfig.wheelSlices[+inp.dataset.whPhoto].photoSrc = await compressImageFile(inp.files[0]);
+          hasCustomUploads = true;
+        };
+      });
+      studioBody.querySelectorAll("[data-wh-voice]").forEach((inp) => {
+        inp.onchange = async () => {
+          if (!inp.files[0]) return;
+          draftConfig.wheelSlices[+inp.dataset.whVoice].audioSrc = await readAudioFile(inp.files[0]);
+          hasCustomUploads = true;
+        };
+      });
+      studioBody.querySelectorAll("[data-vt-audio]").forEach((inp) => {
+        inp.onchange = async () => {
+          if (!inp.files[0]) return;
+          draftConfig.vinylTracks[+inp.dataset.vtAudio].src = await readAudioFile(inp.files[0]);
+          hasCustomUploads = true;
+        };
+      });
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+
+    function buildShareUrl() {
+      const base = window.location.href.split("#")[0].split("?")[0];
+      // Strip heavy base64 data URLs from URL hash so link stays shareable
+      const clean = JSON.parse(JSON.stringify(draftConfig));
+      clean.highlights.forEach((h) => { if (h.src && h.src.startsWith("data:")) delete h.src; });
+      clean.wheelSlices.forEach((s) => {
+        if (s.photoSrc && s.photoSrc.startsWith("data:")) delete s.photoSrc;
+        if (s.audioSrc && s.audioSrc.startsWith("data:")) delete s.audioSrc;
+      });
+      clean.vinylTracks.forEach((t) => { if (t.src && t.src.startsWith("data:")) delete t.src; });
+
+      const isDefault = JSON.stringify(clean) === JSON.stringify(DEFAULT_CONFIG);
+      if (isDefault) return base;
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(clean))));
+      return `${base}?view=1#gift=${encoded}`;
+    }
+
+    // 1. Apply & Preview
+    document.getElementById("btn-apply").addEventListener("click", () => {
+      CONFIG = JSON.parse(JSON.stringify(draftConfig));
+      renderAllFromConfig();
+      studioBackdrop.classList.remove("open");
+      Fireworks.celebrate();
+    });
+
+    // 2. Copy Share Link
+    document.getElementById("btn-copy-link").addEventListener("click", () => {
+      CONFIG = JSON.parse(JSON.stringify(draftConfig));
+      renderAllFromConfig();
+      const url = buildShareUrl();
+      copyTextSafe(url);
+      studioBanner.innerHTML = "✅ <strong>Share link copied!</strong> Paste it anywhere to share your customized gift." +
+        (hasCustomUploads ? " (Note: Uploaded photos/audio require <strong>Download Gift HTML</strong>.)" : "");
+      studioBanner.classList.add("show");
+    });
+
+    // 3. Make 3D QR Tree (https://tree.icqr.com/)
+    document.getElementById("btn-qr-tree").addEventListener("click", () => {
+      CONFIG = JSON.parse(JSON.stringify(draftConfig));
+      renderAllFromConfig();
+      const url = buildShareUrl();
+      copyTextSafe(url);
+
+      const isLongOrUploads = url.length > 450 || hasCustomUploads;
+      if (!isLongOrUploads) {
+        studioBanner.innerHTML = `✅ <strong>Link copied &amp; QR-ready!</strong> Paste it into <strong>ICQR Magic Tree</strong> to generate your 3D QR Tree.`;
+      } else {
+        studioBanner.innerHTML = `📋 <strong>Link copied!</strong> Tip: Long links make dense QR codes (and uploaded photos need <strong>Download Gift HTML</strong> + Vercel). For a crisp 3D QR Tree, shorten this link via <a href="https://tinyurl.com" target="_blank" rel="noopener">TinyURL</a> or deploy your downloaded HTML on Vercel first, then paste it into ICQR Magic Tree.`;
+      }
+      studioBanner.classList.add("show");
+      window.open("https://tree.icqr.com/", "_blank", "noopener");
+    });
+
+    // 4. Download Standalone Gift HTML (HIDE_CREATOR = true baked in)
+    document.getElementById("btn-download-html").addEventListener("click", () => {
+      CONFIG = JSON.parse(JSON.stringify(draftConfig));
+      renderAllFromConfig();
+
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      html = html.replace(/const HIDE_CREATOR = false;/, "const HIDE_CREATOR = true;");
+      const configJson = JSON.stringify(CONFIG, null, 2);
+      html = html.replace(
+        /const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/,
+        `const DEFAULT_CONFIG = ${configJson};`
+      );
+
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "new-year-gift.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      studioBanner.innerHTML = "⬇ <strong>Downloaded new-year-gift.html!</strong> All your photos, audio, and letters are baked inside—ready to send or deploy on Vercel.";
+      studioBanner.classList.add("show");
+    });
+
+    // Initial render
+    window.addEventListener("load", () => {
+      renderAllFromConfig();
+    });
+  </script>
+</body>
+</html>
