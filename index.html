@@ -1740,7 +1740,7 @@ Thank you for being my favorite person and making every day so special. I hope y
                   <button id="wheel-spin-btn" class="wheel-center-btn" fdprocessedid="lvyg2h">SPIN</button>
                 </div>
                 <div style="font-size:0.64rem; color:var(--maroon-mid); text-align:center;">Tap SPIN to unlock a surprise!</div>
-                <div id="unlocked-chips" class="unlocked-chips"><button type="button" class="prize-chip" data-pidx="0">★ Voice Note</button><button type="button" class="prize-chip" data-pidx="1">★ 10 Things I Hate</button><button type="button" class="prize-chip" data-pidx="2">★ Secret Photo Vault</button><button type="button" class="prize-chip" data-pidx="3">★ Win Any Argument</button><button type="button" class="prize-chip" data-pidx="4">★ The 'Say Yes' Pass</button><button type="button" class="prize-chip" data-pidx="5">★ 2027 Fortune Teller</button></div>
+                <div id="unlocked-chips" class="unlocked-chips"></div>
               </div>
 
               <!-- TAB 2: SCRATCH-OFF COUPON -->
@@ -2624,13 +2624,17 @@ and fir 2 din tkk ily nai bolnaa 🤭🤭 fir atleast i like you toh bhi bolaa �
       if (wheelSpinning) return;
       wheelSpinning = true;
       const slices = CONFIG.wheelSlices;
-      const targetIdx = Math.floor(Math.random() * slices.length);
+      const remaining = slices
+        .map((_, idx) => idx)
+        .filter((idx) => !unlockedPrizes.has(idx));
+      const pool = remaining.length ? remaining : slices.map((_, idx) => idx);
+      const targetIdx = pool[Math.floor(Math.random() * pool.length)];
       const sliceArc = (Math.PI * 2) / slices.length;
       const targetStop = (Math.PI * 2) - (targetIdx * sliceArc + sliceArc / 2);
-      const spins = (Math.PI * 2) * (5 + Math.floor(Math.random() * 3));
+      const spins = (Math.PI * 2) * (3 + Math.floor(Math.random() * 2));
       const startAngle = wheelAngle;
       const finalAngle = startAngle + spins + ((targetStop - (startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
-      const duration = 3600;
+      const duration = 1500;
       const startTime = performance.now();
 
       function anim(now) {
@@ -2654,8 +2658,8 @@ and fir 2 din tkk ily nai bolnaa 🤭🤭 fir atleast i like you toh bhi bolaa �
     function renderUnlockedChips() {
       const wrap = document.getElementById("unlocked-chips");
       if (!wrap) return;
-      wrap.innerHTML = CONFIG.wheelSlices.map((slice, idx) =>
-        `<button type="button" class="prize-chip${unlockedPrizes.has(idx) ? " unlocked" : ""}" data-pidx="${idx}">★ ${escapeHtml(slice.label)}</button>`
+      wrap.innerHTML = [...unlockedPrizes].map((idx) =>
+        `<button type="button" class="prize-chip unlocked" data-pidx="${idx}">★ ${escapeHtml(CONFIG.wheelSlices[idx].label)}</button>`
       ).join("");
       wrap.querySelectorAll("[data-pidx]").forEach((btn) => {
         btn.addEventListener("click", () => openPrizeModal(parseInt(btn.dataset.pidx, 10)));
