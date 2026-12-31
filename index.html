@@ -1532,9 +1532,9 @@ html {-webkit-transition : -webkit-filter 300ms linear;}
   <!-- Main Stage -->
   <main class="stage">
     <div class="printer-shell">
-      <div id="printer-slot" class="printer-slot hidden-slot"></div>
+      <div id="printer-slot" class="printer-slot"></div>
 
-      <div id="ticket-viewport" class="ticket-viewport no-slot">
+      <div id="ticket-viewport" class="ticket-viewport">
         <div id="ticket-card" class="ticket-card printing">
           <!-- Inline SVG Jagged Torn Paper Card (All 4 Sides) -->
           <svg class="ticket-paper" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
@@ -1546,7 +1546,7 @@ html {-webkit-transition : -webkit-filter 300ms linear;}
             <!-- ============================================================
                  SCREEN 1 — COVER + LIVE IST COUNTDOWN
             ============================================================= -->
-            <section id="screen-1" class="screen">
+            <section id="screen-1" class="screen active visible">
               <div class="cover-center">
                 <svg class="cover-svg" viewBox="0 0 320 265" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M160 14 L164 26 L176 30 L164 34 L160 46 L156 34 L144 30 L156 26 Z" fill="#58161B"></path>
@@ -1793,7 +1793,7 @@ Thank you for being my favorite person and making every day so special. I hope y
             <!-- ============================================================
                  SCREEN 7 — FINAL LETTER & 3-TRACK VINYL PLAYER
             ============================================================= -->
-            <section id="screen-7" class="screen active visible">
+            <section id="screen-7" class="screen">
               <h2 class="screen-heading" style="font-size:1.72rem;">Happy New Year, My Love!</h2>
               <p class="screen-subtitle" style="margin-bottom:10px;">play a track &amp; read the letter</p>
 
@@ -1861,7 +1861,7 @@ and fir 2 din tkk ily nai bolnaa 🤭🤭 fir atleast i like you toh bhi bolaa �
       </div>
 
       <!-- External Back to Hub Button (Screens 4–7) -->
-      <div id="outer-back-wrap" class="outer-back-wrap show">
+      <div id="outer-back-wrap" class="outer-back-wrap">
         <button id="outer-back-btn" class="star-btn-cream" fdprocessedid="91c9w9">★ Back to Gifts</button>
       </div>
     </div>
@@ -1890,7 +1890,7 @@ and fir 2 din tkk ily nai bolnaa 🤭🤭 fir atleast i like you toh bhi bolaa �
   <!-- ======================================================================
        PUBLIC CREATOR STUDIO MODAL DRAWER
   ====================================================================== -->
-  <div id="studio-backdrop" class="studio-backdrop open">
+  <div id="studio-backdrop" class="studio-backdrop">
     <div class="studio-drawer">
       <div class="studio-head">
         <h3>✦ Gift Creator Studio</h3>
@@ -2387,15 +2387,16 @@ and fir 2 din tkk ily nai bolnaa 🤭🤭 fir atleast i like you toh bhi bolaa �
       tick();
     }
 
+    let navTimer = null;
     function goTo(targetId) {
       if (targetId === currentScreen) return;
-      const cur = document.getElementById(currentScreen);
       const nxt = document.getElementById(targetId);
       if (!nxt) return;
 
-      cur.classList.remove("visible");
-      setTimeout(() => {
-        cur.classList.remove("active");
+      clearTimeout(navTimer);
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("visible"));
+      navTimer = setTimeout(() => {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active", "visible"));
         nxt.classList.add("active");
         void nxt.offsetWidth;
         nxt.classList.add("visible");
