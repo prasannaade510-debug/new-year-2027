@@ -1223,7 +1223,7 @@
 
     .studio-drawer {
       width: min(100vw, 560px);
-      max-height: 90vh;
+      max-height: 92vh;
       background: var(--cream);
       color: var(--maroon);
       border-top-left-radius: 22px;
@@ -1348,25 +1348,131 @@
       color: #1F6F3D;
     }
 
-    details.ed-acc {
-      background: var(--cream-soft);
-      border: 1.5px solid rgba(88, 22, 27, 0.22);
-      border-radius: 12px;
-      overflow: hidden;
+    /* 5-Page Step Wizard Styles (Full Custom Mode) */
+    .wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
     }
-    details.ed-acc summary {
-      padding: 11px 13px;
+    .wiz-tab {
+      border: 1.5px solid rgba(88, 22, 27, 0.3);
+      border-radius: 9px;
+      background: #FFF8F0;
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.64rem;
       font-weight: 700;
-      font-size: 0.78rem;
+      padding: 7px 3px;
       cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(88, 22, 27, 0.06);
+      text-align: center;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    details.ed-acc[open] summary { border-bottom: 1px solid rgba(88, 22, 27, 0.15); }
-    .acc-inner { padding: 12px; }
+    .wiz-tab.active {
+      background: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+      box-shadow: 0 3px 8px rgba(43, 9, 12, 0.25);
+    }
+
+    .wizard-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(88, 22, 27, 0.22);
+    }
+    .wiz-btn {
+      border: 1.5px solid var(--maroon);
+      border-radius: 999px;
+      background: #FFF;
+      color: var(--maroon);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .wiz-btn.primary {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+    .wiz-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .wiz-step-indicator {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--maroon-mid);
+    }
+
+    /* Polaroid 1-5 Pill Switcher & Preview */
+    .polaroid-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pol-pill {
+      border: 1.5px solid rgba(88, 22, 27, 0.32);
+      border-radius: 8px;
+      background: #FFF;
+      color: var(--maroon);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 4px;
+      cursor: pointer;
+    }
+    .pol-pill.active {
+      background: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+    }
+    .pol-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .pol-preview-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 8px;
+      border: 2px solid var(--maroon);
+      object-fit: cover;
+      background: var(--maroon-dark);
+      flex-shrink: 0;
+    }
+
+    /* Surprises 2-Tab Sub-Switcher */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sub-tab {
+      border: 1.5px solid rgba(88, 22, 27, 0.32);
+      border-radius: 9px;
+      background: #FFF;
+      color: var(--maroon);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+    }
 
     /* Inline Status Banner for Share & 3D QR Tree */
     .studio-banner {
@@ -2714,6 +2820,9 @@
     const studioBody = document.getElementById("studio-body");
     const studioBanner = document.getElementById("studio-banner");
     let studioMode = "quick";
+    let fullPage = 1;
+    let polEditIdx = 0;
+    let surpriseSubTab = "wheel";
     let draftConfig = null;
 
     if (HIDE_CREATOR || new URLSearchParams(window.location.search).get("view") === "1") {
@@ -2831,23 +2940,33 @@
           </div>
         `;
       } else {
-        studioBody.innerHTML = `
-          <details class="ed-acc" open>
-            <summary>Names, Year &amp; Letters <span>▾</span></summary>
-            <div class="acc-inner">
-              <div class="ed-row">
-                <div class="ed-field"><label>Recipient</label><input type="text" data-bind="recipient" value="${escapeHtml(draftConfig.recipient)}" /></div>
-                <div class="ed-field"><label>Sender</label><input type="text" data-bind="sender" value="${escapeHtml(draftConfig.sender)}" /></div>
-              </div>
-              <div class="ed-field"><label>Year</label><input type="text" data-bind="year" value="${escapeHtml(draftConfig.year)}" maxlength="4" /></div>
-              <div class="ed-field"><label>Intro Letter</label><textarea data-bind="introLetter">${escapeHtml(draftConfig.introLetter)}</textarea></div>
-              <div class="ed-field"><label>Final Letter</label><textarea data-bind="finalLetter">${escapeHtml(draftConfig.finalLetter)}</textarea></div>
-            </div>
-          </details>
+        const steps = [
+          { num: 1, label: "1. Letters" },
+          { num: 2, label: "2. Wrapped" },
+          { num: 3, label: "3. Polaroids" },
+          { num: 4, label: "4. Surprises" },
+          { num: 5, label: "5. Music" }
+        ];
 
-          <details class="ed-acc">
-            <summary>Wrapped 2026 (4 Cards) <span>▾</span></summary>
-            <div class="acc-inner">
+        let pageHtml = "";
+
+        if (fullPage === 1) {
+          pageHtml = `
+            <div class="ed-group">
+              <div class="ed-group-title">Page 1 — Names, Year &amp; Letters</div>
+              <div class="ed-row">
+                <div class="ed-field"><label>Recipient Name</label><input type="text" data-bind="recipient" value="${escapeHtml(draftConfig.recipient)}" /></div>
+                <div class="ed-field"><label>Your Name</label><input type="text" data-bind="sender" value="${escapeHtml(draftConfig.sender)}" /></div>
+              </div>
+              <div class="ed-field"><label>Target Year</label><input type="text" data-bind="year" value="${escapeHtml(draftConfig.year)}" maxlength="4" /></div>
+              <div class="ed-field"><label>Intro Letter (Screen 2)</label><textarea data-bind="introLetter" style="min-height:90px;">${escapeHtml(draftConfig.introLetter)}</textarea></div>
+              <div class="ed-field"><label>Final Letter (Screen 7)</label><textarea data-bind="finalLetter" style="min-height:110px;">${escapeHtml(draftConfig.finalLetter)}</textarea></div>
+            </div>
+          `;
+        } else if (fullPage === 2) {
+          pageHtml = `
+            <div class="ed-group">
+              <div class="ed-group-title">Page 2 — Wrapped 2026 (4 Cards)</div>
               ${draftConfig.wrappedStats.map((w, i) => `
                 <div class="ed-field">
                   <label>${escapeHtml(w.label)}</label>
@@ -2855,55 +2974,73 @@
                 </div>
               `).join("")}
             </div>
-          </details>
-
-          <details class="ed-acc">
-            <summary>5 Flippable Polaroids <span>▾</span></summary>
-            <div class="acc-inner">
-              ${draftConfig.highlights.map((h, i) => `
-                <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
-                  <div class="ed-field"><label>Photo #${i + 1}</label><input type="file" accept="image/*" data-photo-idx="${i}" /></div>
-                  <div class="ed-field"><label>Front Caption</label><input type="text" data-hl-cap="${i}" value="${escapeHtml(h.caption)}" /></div>
-                  <div class="ed-row">
-                    <div class="ed-field"><label>Date Stamp</label><input type="text" data-hl-date="${i}" value="${escapeHtml(h.date)}" /></div>
-                    <div class="ed-field"><label>Back Note</label><input type="text" data-hl-note="${i}" value="${escapeHtml(h.backNote)}" /></div>
+            <div class="ed-group">
+              <div class="ed-group-title">Top 3 Soundtrack of 2026</div>
+              ${draftConfig.topSoundtrack.map((s, i) => `
+                <div class="ed-row">
+                  <div class="ed-field"><label>Song #${i + 1} Title</label><input type="text" data-song-title="${i}" value="${escapeHtml(s.title)}" /></div>
+                  <div class="ed-field"><label>Artist</label><input type="text" data-song-artist="${i}" value="${escapeHtml(s.artist)}" /></div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        } else if (fullPage === 3) {
+          const h = draftConfig.highlights[polEditIdx];
+          pageHtml = `
+            <div class="ed-group">
+              <div class="ed-group-title">Page 3 — 5 Flippable Polaroids</div>
+              <div class="polaroid-pills">
+                ${draftConfig.highlights.map((_, i) => `
+                  <button type="button" class="pol-pill ${i === polEditIdx ? "active" : ""}" data-pol-tab="${i}">#${i + 1}</button>
+                `).join("")}
+              </div>
+              <div class="pol-preview-row">
+                <img id="pol-preview-img" class="pol-preview-thumb" src="${escapeHtml(h.src)}" onerror="this.style.opacity='0.25'" alt="Polaroid preview" />
+                <div class="ed-field" style="flex:1; margin-bottom:0;">
+                  <label>Upload Photo #${polEditIdx + 1} (Auto-Compressed)</label>
+                  <input type="file" accept="image/*" data-photo-idx="${polEditIdx}" />
+                  <span class="ed-badge-ok" id="q-pstat-${polEditIdx}">${h.src.startsWith("data:") ? "✓ Custom photo uploaded" : ""}</span>
+                </div>
+              </div>
+              <div class="ed-field"><label>Front Caption</label><input type="text" data-hl-cap="${polEditIdx}" value="${escapeHtml(h.caption)}" /></div>
+              <div class="ed-field"><label>Back Date Stamp</label><input type="text" data-hl-date="${polEditIdx}" value="${escapeHtml(h.date)}" /></div>
+              <div class="ed-field"><label>Back Handwritten Memory Note</label><textarea data-hl-note="${polEditIdx}">${escapeHtml(h.backNote)}</textarea></div>
+            </div>
+          `;
+        } else if (fullPage === 4) {
+          pageHtml = `
+            <div class="ed-group">
+              <div class="ed-group-title">Page 4 — 2027 Surprises</div>
+              <div class="sub-tabs">
+                <button type="button" class="sub-tab ${surpriseSubTab === "wheel" ? "active" : ""}" data-surp-sub="wheel">🎡 Spin-the-Wheel (6)</button>
+                <button type="button" class="sub-tab ${surpriseSubTab === "coupon" ? "active" : ""}" data-surp-sub="coupon">✨ Coupon &amp; Promises</button>
+              </div>
+              ${surpriseSubTab === "wheel" ? `
+                ${draftConfig.wheelSlices.map((s, i) => `
+                  <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
+                    <div class="ed-field"><label>Slice #${i + 1} Title</label><input type="text" data-wh-label="${i}" value="${escapeHtml(s.label)}" /></div>
+                    <div class="ed-field"><label>Reveal Message</label><textarea data-wh-text="${i}" style="min-height:60px;">${escapeHtml(s.text)}</textarea></div>
+                    ${s.type === "voice" ? `<div class="ed-field"><label>Optional Voice Note (.mp3 / .m4a)</label><input type="file" accept="audio/*" data-wh-voice="${i}" /></div>` : ""}
+                    ${s.type === "photo" ? `<div class="ed-field"><label>Secret Vault Photo</label><input type="file" accept="image/*" data-wh-photo="${i}" /></div>` : ""}
                   </div>
-                </div>
-              `).join("")}
+                `).join("")}
+              ` : `
+                <div class="ed-field"><label>Scratch Coupon Badge</label><input type="text" data-sc="tag" value="${escapeHtml(draftConfig.scratchCoupon.tag)}" /></div>
+                <div class="ed-field"><label>Scratch Coupon Title</label><input type="text" data-sc="title" value="${escapeHtml(draftConfig.scratchCoupon.title)}" /></div>
+                <div class="ed-field"><label>Scratch Coupon Description</label><textarea data-sc="desc">${escapeHtml(draftConfig.scratchCoupon.desc)}</textarea></div>
+                <div class="ed-field"><label>Wish Jar Starter Wish</label><input type="text" data-bind="starterWish" value="${escapeHtml(draftConfig.starterWish)}" /></div>
+                <div class="ed-field"><label>2027 Promise Deck (one promise per line)</label><textarea data-promises="1" style="min-height:110px;">${escapeHtml(draftConfig.promises.join("\n"))}</textarea></div>
+              `}
             </div>
-          </details>
-
-          <details class="ed-acc">
-            <summary>6-Slice Spin-the-Wheel <span>▾</span></summary>
-            <div class="acc-inner">
-              ${draftConfig.wheelSlices.map((s, i) => `
-                <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
-                  <div class="ed-field"><label>Slice #${i + 1} Label</label><input type="text" data-wh-label="${i}" value="${escapeHtml(s.label)}" /></div>
-                  <div class="ed-field"><label>Reveal Text</label><textarea data-wh-text="${i}">${escapeHtml(s.text)}</textarea></div>
-                  ${s.type === "voice" ? `<div class="ed-field"><label>Optional Voice Note MP3</label><input type="file" accept="audio/*" data-wh-voice="${i}" /></div>` : ""}
-                  ${s.type === "photo" ? `<div class="ed-field"><label>Secret Vault Photo</label><input type="file" accept="image/*" data-wh-photo="${i}" /></div>` : ""}
-                </div>
-              `).join("")}
-            </div>
-          </details>
-
-          <details class="ed-acc">
-            <summary>Scratch Coupon, Wish Jar &amp; Promises <span>▾</span></summary>
-            <div class="acc-inner">
-              <div class="ed-field"><label>Coupon Title</label><input type="text" data-sc="title" value="${escapeHtml(draftConfig.scratchCoupon.title)}" /></div>
-              <div class="ed-field"><label>Coupon Description</label><input type="text" data-sc="desc" value="${escapeHtml(draftConfig.scratchCoupon.desc)}" /></div>
-              <div class="ed-field"><label>Starter Wish</label><input type="text" data-bind="starterWish" value="${escapeHtml(draftConfig.starterWish)}" /></div>
-              <div class="ed-field"><label>10 Promises (one per line)</label><textarea data-promises="1">${escapeHtml(draftConfig.promises.join("\n"))}</textarea></div>
-            </div>
-          </details>
-
-          <details class="ed-acc">
-            <summary>3 Vinyl Player Tracks (Spotify / YouTube / Apple / File) <span>▾</span></summary>
-            <div class="acc-inner">
+          `;
+        } else if (fullPage === 5) {
+          pageHtml = `
+            <div class="ed-group">
+              <div class="ed-group-title">Page 5 — 3 Vinyl Player Tracks (Smart Music Engine)</div>
               ${draftConfig.vinylTracks.map((t, i) => {
                 const badge = detectMusicSource(t).badge;
                 return `
-                  <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:8px; margin-bottom:10px;">
+                  <div style="border-bottom:1px dashed rgba(88,22,27,0.2); padding-bottom:10px; margin-bottom:10px;">
                     <div class="ed-row">
                       <div class="ed-field"><label>Track #${i + 1} Title</label><input type="text" data-vt-title="${i}" value="${escapeHtml(t.title)}" /></div>
                       <div class="ed-field"><label>Artist</label><input type="text" data-vt-artist="${i}" value="${escapeHtml(t.artist)}" /></div>
@@ -2912,18 +3049,85 @@
                       <label>Spotify / YouTube / Apple Music Link <span class="smart-url-badge" id="f-sbadge-${i}">${badge}</span></label>
                       <input type="text" data-vt-url="${i}" placeholder="Paste Spotify, YouTube, or Apple Music URL..." value="${escapeHtml(t.url || "")}" />
                     </div>
-                    <div class="ed-field"><label>Or Upload Audio File</label><input type="file" accept="audio/*" data-vt-audio="${i}" /></div>
+                    <div class="ed-field"><label>Or Upload Audio File (.mp3 / .m4a / .wav)</label><input type="file" accept="audio/*" data-vt-audio="${i}" /></div>
                   </div>
                 `;
               }).join("")}
             </div>
-          </details>
+          `;
+        }
+
+        studioBody.innerHTML = `
+          <div class="wizard-steps">
+            ${steps.map((st) => `
+              <button type="button" class="wiz-tab ${fullPage === st.num ? "active" : ""}" data-wiz-page="${st.num}">${st.label}</button>
+            `).join("")}
+          </div>
+          ${pageHtml}
+          <div class="wizard-nav-bar">
+            <button type="button" id="wiz-prev-btn" class="wiz-btn" ${fullPage === 1 ? "disabled" : ""}>← Prev</button>
+            <span class="wiz-step-indicator">Step ${fullPage} of 5</span>
+            <button type="button" id="wiz-next-btn" class="wiz-btn primary" ${fullPage === 5 ? "disabled" : ""}>Next →</button>
+          </div>
         `;
       }
       bindStudioEvents();
     }
 
     function bindStudioEvents() {
+      // 5-Page Wizard Navigation
+      studioBody.querySelectorAll("[data-wiz-page]").forEach((btn) => {
+        btn.onclick = () => {
+          fullPage = +btn.dataset.wizPage;
+          renderStudioForm();
+          studioBody.scrollTop = 0;
+        };
+      });
+      const prevBtn = document.getElementById("wiz-prev-btn");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          if (fullPage > 1) { fullPage--; renderStudioForm(); studioBody.scrollTop = 0; }
+        };
+      }
+      const nextBtn = document.getElementById("wiz-next-btn");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (fullPage < 5) { fullPage++; renderStudioForm(); studioBody.scrollTop = 0; }
+        };
+      }
+      // Polaroid 1-5 Pill Switcher
+      studioBody.querySelectorAll("[data-pol-tab]").forEach((btn) => {
+        btn.onclick = () => {
+          polEditIdx = +btn.dataset.polTab;
+          renderStudioForm();
+        };
+      });
+      // Surprises 2-Tab Sub-Switcher
+      studioBody.querySelectorAll("[data-surp-sub]").forEach((btn) => {
+        btn.onclick = () => {
+          surpriseSubTab = btn.dataset.surpSub;
+          renderStudioForm();
+        };
+      });
+
+      // Photo Uploads (Quick Mode & Page 3 Polaroids)
+      studioBody.querySelectorAll("[data-photo-idx]").forEach((inp) => {
+        inp.onchange = async () => {
+          if (!inp.files[0]) return;
+          const idx = +inp.dataset.photoIdx;
+          const dataUrl = await compressImageFile(inp.files[0]);
+          draftConfig.highlights[idx].src = dataUrl;
+          hasCustomUploads = true;
+          const stat = document.getElementById(`q-pstat-${idx}`);
+          if (stat) stat.textContent = "✓ Uploaded";
+          const prevImg = document.getElementById("pol-preview-img");
+          if (prevImg && idx === polEditIdx) {
+            prevImg.src = dataUrl;
+            prevImg.style.opacity = "1";
+          }
+        };
+      });
+
       studioBody.querySelectorAll("[data-bind]").forEach((el) => {
         el.oninput = () => { draftConfig[el.dataset.bind] = el.value; };
       });
